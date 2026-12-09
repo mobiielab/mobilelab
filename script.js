@@ -1,4 +1,5 @@
 
+
 const translations = {
   de: {
     navServices: "Leistungen",
@@ -266,16 +267,18 @@ if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
-// Contact form — email functionality preserved
+// Contact form
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(contactForm);
 
-    const subject = encodeURIComponent("MobileLab – repair request");
+    const subject = encodeURIComponent(
+      "MobileLab – Repair Request"
+    );
 
     const body = encodeURIComponent(
       `Name: ${form.get("name")}
@@ -286,20 +289,24 @@ Repair type: ${form.get("issue")}
 Problem: ${form.get("problem")}`
     );
 
+    const email = "serhiibabidorych@gmail.com";
+
     window.location.href =
-      `mailto:serhiibabidorych@gmail.com?subject=${subject}&body=${body}`;
+      `mailto:${email}?subject=${subject}&body=${body}`;
 
     const messages = {
       de: "Dein E-Mail-Programm sollte sich jetzt öffnen.",
-      uk: "Зараз має відкритися твоя поштова програма.",
+      uk: "Зараз має відкритися поштова програма.",
       en: "Your email application should open now."
     };
+
+    const currentLanguage =
+      document.getElementById("languageSelect")?.value || "de";
 
     const status = document.getElementById("formStatus");
 
     if (status) {
-      status.textContent =
-        messages[languageSelect?.value] || messages.de;
+      status.textContent = messages[currentLanguage];
     }
   });
 }
