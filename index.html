@@ -278,4 +278,63 @@
 </a>
 
 </div>
+<script>
+  // Тут буде код статусу ремонту
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("statusForm");
+  const input = document.getElementById("repairNumber");
+  const result = document.getElementById("statusResult");
 
+  if (!form || !input || !result) return;
+
+  const orders = {
+    "ML-2026-001": {
+      status: "Виконується ремонт",
+      description: "Наш майстер зараз ремонтує ваш смартфон.",
+      stage: 4
+    },
+    "ML-2026-002": {
+      status: "Очікуємо запчастини",
+      description: "Необхідні запчастини вже замовлені.",
+      stage: 3
+    },
+    "ML-2026-003": {
+      status: "Ремонт завершено",
+      description: "Ваш смартфон готовий до видачі.",
+      stage: 6
+    }
+  };
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const number = input.value.trim().toUpperCase();
+    const order = orders[number];
+
+    if (!order) {
+      result.textContent = "Замовлення не знайдено.";
+      return;
+    }
+
+    const progress = Array.from({ length: 6 }, (_, i) =>
+      `<span class="${i < order.stage ? "active" : ""}"></span>`
+    ).join("");
+
+    result.innerHTML = `
+      <div class="status-card">
+        <h3>${order.status}</h3>
+        <p>${order.description}</p>
+        <div class="status-progress">${progress}</div>
+        <div class="status-progress-label">
+          Етап ${order.stage} із 6
+        </div>
+        <small>Номер замовлення: ${number}</small>
+      </div>
+    `;
+  });
+});
+</script>        
+</body>
+</html>
