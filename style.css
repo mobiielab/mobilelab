@@ -182,3 +182,108 @@
     padding-bottom: 110px;
   }
 }
+/* MobileLab Repair Status */
+
+.repair-status {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.status-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.status-content h2 {
+  margin: 20px 0;
+}
+
+.status-content > p {
+  margin-bottom: 30px;
+  opacity: 0.75;
+  line-height: 1.7;
+}
+
+.status-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-form input {
+  flex: 1;
+  min-width: 220px;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  background: #171717;
+  color: #fff;
+  font: inherit;
+}
+
+.status-form button {
+  cursor: pointer;
+}
+
+.status-result {
+  margin-top: 25px;
+}
+
+.status-card {
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  background: #171717;
+  color: #fff;
+}
+
+.status-card h3 {
+  margin: 0 0 12px;
+  color: #a6ff75;
+}
+
+.status-card p {
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.status-card small {
+  opacity: 0.6;
+}
+
+.status-progress {
+  display: flex;
+  gap: 6px;
+  margin: 25px 0 12px;
+}
+
+.status-progress span {
+  flex: 1;
+  height: 6px;
+  border-radius: 10px;
+  background: #444;
+}
+
+.status-progress span.active {
+  background: #a6ff75;
+}
+
+.status-progress-label {
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+@media (max-width: 600px) {
+  .repair-status {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .status-form {
+    flex-direction: column;
+  }
+
+  .status-form button {
+    width: 100%;
+  }
+}
