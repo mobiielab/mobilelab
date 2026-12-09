@@ -160,3 +160,25 @@
 .call-button {
   background: #5267d8;
 }
+
+@media (max-width: 520px) {
+  .floating-contacts {
+    right: 10px;
+    bottom: 10px;
+    gap: 8px;
+    max-width: 170px;
+  }
+
+  .floating-contact {
+    min-width: 0;
+    width: auto;
+    padding: 10px 14px;
+    font-size: 12px;
+    border-radius: 30px;
+    white-space: nowrap;
+  }
+
+  .contact-section {
+    padding-bottom: 110px;
+  }
+}
