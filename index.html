@@ -153,60 +153,69 @@
     <section class="contact section-wrap" id="contact">
       <div class="contact-panel">
         <div class="contact-copy"><div class="eyebrow"><span>04 /</span> <span data-i18n="contactEyebrow">DER NÄCHSTE SCHRITT</span></div><h2 data-i18n="contactTitle">Erzähl uns,<br><em>was passiert ist.</em></h2><p data-i18n="contactText">Schick uns dein Gerätemodell und eine kurze Beschreibung des Problems. Wir melden uns, um die nächsten Schritte zu besprechen.</p><div class="location-line"><span>⌖</span><span>Dormagen, Deutschland</span></div></div>
-        <form class="contact-form" id="contactForm">
+       <form class="contact-form" id="contactForm">
 
   <label>
-    <span data-i18n="formName">Dein Name</span>
-    <input name="name" required placeholder="Name">
+    <span data-i18n="formName">Ваше ім'я</span>
+    <input name="name" type="text" required
+      placeholder="Ваше ім'я">
   </label>
 
   <label>
-    <span data-i18n="formPhone">Telefonnummer</span>
-    <input name="phone" type="tel" required placeholder="+49">
+    <span data-i18n="formPhone">Номер телефону</span>
+    <input name="phone" type="tel" required
+      placeholder="+49">
   </label>
 
   <label>
-    <span data-i18n="formBrand">Marke</span>
+    <span data-i18n="formBrand">Виробник</span>
     <select name="brand" required>
-      <option value="">Marke auswählen</option>
+      <option value="">Оберіть виробника</option>
       <option>Samsung</option>
       <option>Xiaomi</option>
       <option>Redmi</option>
       <option>POCO</option>
-      <option>Andere</option>
+      <option>Google</option>
+      <option>Motorola</option>
+      <option>Huawei</option>
+      <option>Інший</option>
     </select>
   </label>
 
   <label>
-    <span data-i18n="formModel">Modell</span>
-    <input name="model" required placeholder="z. B. Galaxy A54">
+    <span data-i18n="formModel">Модель телефону</span>
+    <input name="model" type="text" required
+      placeholder="Наприклад, Samsung Galaxy A54">
   </label>
 
   <label>
-    <span data-i18n="formIssue">Reparaturart</span>
+    <span data-i18n="formIssue">Тип несправності</span>
     <select name="issue" required>
-      <option value="">Bitte auswählen</option>
-      <option>Displaywechsel</option>
-      <option>Akkuwechsel</option>
-      <option>Ladeanschluss</option>
-      <option>Kamera</option>
-      <option>Andere Reparatur</option>
+      <option value="">Оберіть проблему</option>
+      <option>Розбитий дисплей</option>
+      <option>Заміна акумулятора</option>
+      <option>Проблеми із зарядкою</option>
+      <option>Несправність камери</option>
+      <option>Пошкодження водою</option>
+      <option>Телефон не вмикається</option>
+      <option>Проблеми зі звуком</option>
+      <option>Інша несправність</option>
     </select>
   </label>
 
   <label>
-    <span data-i18n="formProblem">Was ist das Problem?</span>
+    <span data-i18n="formProblem">Опишіть проблему</span>
     <textarea name="problem" rows="4" required
-      placeholder="Beschreibe kurz den Defekt..."></textarea>
+      placeholder="Опишіть, що сталося з телефоном..."></textarea>
   </label>
 
   <button class="button button-primary form-submit" type="submit">
-    <span data-i18n="formSubmit">Anfrage vorbereiten</span>
+    <span data-i18n="formSubmit">Надіслати заявку</span>
     <span>↗</span>
   </button>
 
   <p class="form-hint" data-i18n="formHint">
-    Der Button öffnet dein E-Mail-Programm.
+    Після натискання відкриється ваша поштова програма.
   </p>
 
   <p class="form-status" id="formStatus" role="status"></p>
@@ -240,3 +249,4 @@
 </a>
 
 </div>
+
