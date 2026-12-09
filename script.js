@@ -267,50 +267,63 @@ if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
+
+ // Supabase connection
+const supabaseClient = window.supabase.createClient(
+  "https://vjceeshhhvbfrgzyzcdz.supabase.co",
+  "sb_publishable_DntJHL05jsopAznelMj_kw_dYUKZQb5"
+);
+
 // Contact form
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const form = new FormData(contactForm);
-
-    const subject = encodeURIComponent(
-      "MobileLab – Repair Request"
-    );
-
-    const body = encodeURIComponent(
-      `Name: ${form.get("name")}
-Phone: ${form.get("phone")}
-Brand: ${form.get("brand")}
-Model: ${form.get("model")}
-Repair type: ${form.get("issue")}
-Problem: ${form.get("problem")}`
-    );
-
-    const email = "serhiibabidorych@gmail.com";
-
-    window.location.href =
-      `mailto:${email}?subject=${subject}&body=${body}`;
-
-    const messages = {
-      de: "Dein E-Mail-Programm sollte sich jetzt öffnen.",
-      uk: "Зараз має відкритися поштова програма.",
-      en: "Your email application should open now."
-    };
-
-    const currentLanguage =
-      document.getElementById("languageSelect")?.value || "de";
-
     const status = document.getElementById("formStatus");
+    const submitButton = contactForm.querySelector('button[type="submit"]');
 
-    if (status) {
-      status.textContent = messages[currentLanguage];
+    if (submitButton) submitButton.disabled = true;
+    if (status) status.textContent = "Надсилаємо заявку...";
+
+    try {
+      const { data, error } = await supabaseClient.rpc(
+        "create_repair_order",
+        {
+          p_customer_name: form.get("name"),
+          p_customer_phone: form.get("phone"),
+          p_device_brand: form.get("brand"),
+          p_device_model: form.get("model"),
+          p_issue: form.get("issue"),
+          p_problem: form.get("problem")
+        }
+      );
+
+      if (error) throw error;
+
+      if (status) {
+        status.textContent =
+          `Заявку прийнято! Номер замовлення: ${data}`;
+      }
+
+      contactForm.reset();
+
+    } catch (error) {
+      console.error("MobileLab error:", error);
+
+      if (status) {
+        status.textContent =
+          "Не вдалося надіслати заявку. Спробуйте ще раз.";
+      }
+
+    } finally {
+      if (submitButton) submitButton.disabled = false;
     }
   });
 }
-// MobileLab Repair Status
+
 
 const repairOrders = {
   "ML-2026-001": {
