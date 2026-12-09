@@ -1,0 +1,397 @@
+
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MobileLab Admin</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 30px;
+      background: #101318;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    input, select, button {
+      padding: 12px;
+      margin: 6px 0;
+      border-radius: 7px;
+      border: 1px solid #555;
+      font: inherit;
+    }
+
+    input, select {
+      background: #202630;
+      color: white;
+    }
+
+    button {
+      background: #8de5ff;
+      color: #101318;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    .panel, .order {
+      background: #1b222c;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 12px;
+    }
+
+    .order input, .order select {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #orders {
+      display: grid;
+      gap: 12px;
+    }
+
+    .muted {
+      color: #aab4c0;
+    }
+
+    #orderSearch {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 16px;
+      margin: 15px 0;
+    }
+
+    .order h3 {
+      color: #8de5ff;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>MobileLab Admin</h1>
+  <p class="muted">Панель керування ремонтами</p>
+
+  <!-- LOGIN -->
+  <section id="login" class="panel">
+    <h2>Вхід адміністратора</h2>
+
+    <input
+      id="email"
+      type="email"
+      placeholder="Email"
+      autocomplete="username"
+    >
+
+    <br>
+
+    <input
+      id="password"
+      type="password"
+      placeholder="Пароль"
+      autocomplete="current-password"
+    >
+
+    <br>
+
+    <button id="loginButton">Увійти</button>
+
+    <p id="loginMessage"></p>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section id="dashboard" class="hidden">
+
+    <button id="logoutButton">Вийти</button>
+
+    <h2>Замовлення</h2>
+
+    <!-- SEARCH -->
+    <input
+      id="orderSearch"
+      type="search"
+      placeholder="Пошук за номером, ім'ям або телефоном..."
+    >
+
+    <p id="message" class="muted"></p>
+
+    <div id="orders"></div>
+
+  </section>
+
+</div>
+
+<script>
+const db = window.supabase.createClient(
+  "https://vjceeshhhvbfrgzyzcdz.supabase.co",
+  "sb_publishable_DntJHL05jsopAznelMj_kw_dYUKZQb5"
+);
+
+const statuses = [
+  "Заявку прийнято",
+  "Телефон прийнято",
+  "Діагностика",
+  "Очікуємо запчастини",
+  "Виконується ремонт",
+  "Ремонт завершено"
+];
+
+const loginPanel = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const loginMessage = document.getElementById("loginMessage");
+const message = document.getElementById("message");
+const ordersBox = document.getElementById("orders");
+const searchInput = document.getElementById("orderSearch");
+
+let allOrders = [];
+
+document.getElementById("loginButton")
+  .addEventListener("click", login);
+
+document.getElementById("logoutButton")
+  .addEventListener("click", logout);
+
+// SEARCH
+searchInput.addEventListener("input", filterOrders);
+
+function filterOrders() {
+  const query = searchInput.value
+    .trim()
+    .toLowerCase();
+
+  const cards = document.querySelectorAll("#orders .order");
+
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+
+    const matches = text.includes(query);
+
+    card.style.display = matches ? "" : "none";
+
+    if (matches) visibleCount++;
+  });
+
+  if (query && visibleCount === 0) {
+    message.textContent = "Замовлень не знайдено.";
+  } else {
+    message.textContent =
+      "Показано замовлень: " + visibleCount +
+      " із " + allOrders.length;
+  }
+}
+
+// LOGIN
+async function login() {
+  loginMessage.textContent = "Входимо...";
+
+  const { error } = await db.auth.signInWithPassword({
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value
+  });
+
+  if (error) {
+    loginMessage.textContent =
+      "Помилка входу: " + error.message;
+    return;
+  }
+
+  await showDashboard();
+}
+
+// LOGOUT
+async function logout() {
+  await db.auth.signOut();
+
+  allOrders = [];
+  ordersBox.replaceChildren();
+
+  dashboard.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
+}
+
+// SHOW ADMIN PANEL
+async function showDashboard() {
+  loginPanel.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+
+  await loadOrders();
+}
+
+// LOAD ORDERS
+async function loadOrders() {
+  message.textContent = "Завантаження замовлень...";
+
+  ordersBox.replaceChildren();
+
+  const { data, error } = await db
+    .from("repair_orders")
+    .select(`
+      order_number,
+      customer_name,
+      customer_phone,
+      device_brand,
+      device_model,
+      issue,
+      status,
+      public_note,
+      created_at
+    `)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    message.textContent =
+      "Помилка завантаження: " + error.message;
+    return;
+  }
+
+  allOrders = data || [];
+
+  if (allOrders.length === 0) {
+    message.textContent = "Замовлень поки немає.";
+    return;
+  }
+
+  allOrders.forEach(order => {
+    const card = document.createElement("article");
+    card.className = "order";
+
+    const title = document.createElement("h3");
+    title.textContent = order.order_number;
+
+    const customer = document.createElement("p");
+    customer.textContent =
+      "Клієнт: " + order.customer_name;
+
+    const phone = document.createElement("p");
+    phone.textContent =
+      "Телефон: " + (order.customer_phone || "Не вказано");
+
+    const device = document.createElement("p");
+    device.textContent =
+      "Пристрій: " + order.device_brand + " " + order.device_model;
+
+    const issue = document.createElement("p");
+    issue.textContent =
+      "Проблема: " + order.issue;
+
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Статус ремонту";
+
+    const status = document.createElement("select");
+
+    statuses.forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      status.appendChild(option);
+    });
+
+    status.value = order.status;
+
+    const noteLabel = document.createElement("label");
+    noteLabel.textContent = "Повідомлення клієнту";
+
+    const note = document.createElement("input");
+    note.type = "text";
+    note.placeholder = "Наприклад: ремонт завершено";
+    note.value = order.public_note || "";
+
+    const save = document.createElement("button");
+    save.textContent = "Зберегти зміни";
+
+    save.addEventListener("click", () => {
+      saveOrder(
+        order.order_number,
+        status.value,
+        note.value,
+        save
+      );
+    });
+
+    card.append(
+      title,
+      customer,
+      phone,
+      device,
+      issue,
+      statusLabel,
+      status,
+      noteLabel,
+      note,
+      save
+    );
+
+    ordersBox.appendChild(card);
+  });
+
+  filterOrders();
+}
+
+// SAVE ORDER
+async function saveOrder(orderNumber, status, note, button) {
+  button.disabled = true;
+  button.textContent = "Зберігаємо...";
+
+  const { error } = await db
+    .from("repair_orders")
+    .update({
+      status: status,
+      public_note: note.trim() || null,
+      updated_at: new Date().toISOString()
+    })
+    .eq("order_number", orderNumber);
+
+  if (error) {
+    alert("Не вдалося зберегти: " + error.message);
+    button.disabled = false;
+    button.textContent = "Зберегти зміни";
+    return;
+  }
+
+  alert("Замовлення " + orderNumber + " оновлено!");
+
+  await loadOrders();
+}
+
+// CHECK SESSION
+async function checkSession() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    loginMessage.textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    await showDashboard();
+  }
+}
+
+checkSession();
+</script>
+
+</body>
+</html>
