@@ -325,27 +325,11 @@ if (contactForm) {
 }
 
 
-const repairOrders = {
-  "ML-2026-001": {
-    status: "Виконується ремонт",
-    description: "Наш майстер зараз ремонтує ваш смартфон."
-  },
-
-  "ML-2026-002": {
-    status: "Очікуємо запчастини",
-    description: "Необхідні запчастини вже замовлені."
-  },
-
-  "ML-2026-003": {
-    status: "Ремонт завершено",
-    description: "Ваш смартфон готовий до видачі."
-  }
-};
 
 const statusForm = document.getElementById("statusForm");
 
 if (statusForm) {
-  statusForm.addEventListener("submit", function(event) {
+  statusForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const number = document
@@ -354,51 +338,75 @@ if (statusForm) {
       .toUpperCase();
 
     const result = document.getElementById("statusResult");
+    const button = statusForm.querySelector('button[type="submit"]');
 
-    const order = repairOrders[number];
+    if (button) button.disabled = true;
+    result.textContent = "Перевіряємо статус замовлення...";
 
-   if (order) {
-  const stages = [
-    "Заявку прийнято",
-    "Телефон прийнято",
-    "Діагностика",
-    "Очікуємо запчастини",
-    "Виконується ремонт",
-    "Ремонт завершено"
-  ];
+    try {
+      const { data, error } = await supabaseClient.rpc(
+        "lookup_repair",
+        { p_order_number: number }
+      );
 
-  const stageIndex = {
-    "Виконується ремонт": 4,
-    "Очікуємо запчастини": 3,
-    "Ремонт завершено": 5
-  }[order.status] ?? 0;
+      if (error) throw error;
 
-  const progress = stages.map((stage, index) =>
-    `<span class="${index <= stageIndex ? "active" : ""}"></span>`
-  ).join("");
+      if (!data || data.length === 0) {
+        result.textContent = "Замовлення не знайдено. Перевір номер.";
+        return;
+      }
 
-  result.innerHTML = `
-    <div class="status-card">
-      <h3>${order.status}</h3>
-      <p>${order.description}</p>
+      const order = data[0];
 
-      <div class="status-progress">
-        ${progress}
-      </div>
+      const stages = [
+        "Заявку прийнято",
+        "Телефон прийнято",
+        "Діагностика",
+        "Очікуємо запчастини",
+        "Виконується ремонт",
+        "Ремонт завершено"
+      ];
 
-      <div class="status-progress-label">
-        Етап ${stageIndex + 1} із ${stages.length}
-      </div>
+      const stageIndex = stages.indexOf(order.status);
 
-      <small>Номер замовлення: ${number}</small>
-    </div>
-  `;
-    } else {
+      if (stageIndex === -1) {
+        result.textContent = "Невідомий статус замовлення.";
+        return;
+      }
+
+      const safeNote = (order.public_note || "Додаткової інформації поки немає.")
+        .replace(/[&<>"']/g, char => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[char]);
+
+      const safeNumber = number.replace(/[&<>"']/g, "");
+
+      const progress = stages.map((stage, index) =>
+        `<span class="${index <= stageIndex ? "active" : ""}"></span>`
+      ).join("");
+
       result.innerHTML = `
         <div class="status-card">
-          <p>Замовлення не знайдено.</p>
+          <h3>${order.status}</h3>
+          <p>${safeNote}</p>
+          <div class="status-progress">${progress}</div>
+          <div class="status-progress-label">
+            Етап ${stageIndex + 1} із ${stages.length}
+          </div>
+          <small>Номер замовлення: ${safeNumber}</small>
         </div>
       `;
+
+    } catch (error) {
+      console.error("Status lookup error:", error);
+      result.textContent =
+        "Не вдалося перевірити статус. Спробуйте ще раз.";
+    } finally {
+      if (button) button.disabled = false;
     }
   });
 }
