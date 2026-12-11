@@ -1,341 +1,338 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MobileLab – Smartphone-Reparatur in Dormagen. Display, Akku und Ladebuchse.">
+  <meta name="description" content="MobileLab – Smartphone-Reparatur in Dormagen. Display, Akku und Ladeanschluss." data-i18n-content="metaDescription">
   <meta name="theme-color" content="#090e19">
-  <title>MobileLab | Smartphone-Reparatur in Dormagen</title>
+  <title data-i18n-title="pageTitle">MobileLab | Smartphone-Reparatur in Dormagen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
   <div class="top-line"></div>
+
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="MobileLab Startseite">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M10 18.5h4"></path><path d="m9 9 2 2 4-4"></path></svg></span>
+    <a class="brand" href="#home" aria-label="MobileLab Startseite" data-i18n-aria="brandAria">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+          <path d="M10 18.5h4"></path>
+          <path d="m9 9 2 2 4-4"></path>
+        </svg>
+      </span>
       <span>Mobile<span>Lab</span><small>SMARTPHONE SERVICE</small></span>
     </a>
-    <nav class="desktop-nav" aria-label="Hauptnavigation">
+
+    <nav class="desktop-nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
       <a href="#services" data-i18n="navServices">Leistungen</a>
       <a href="#about" data-i18n="navAbout">Über uns</a>
       <a href="#contact" data-i18n="navContact">Kontakt</a>
     </nav>
+
     <div class="header-actions">
       <label class="language-picker">
-        <span class="sr-only">Sprache auswählen</span>
-        <select id="languageSelect" aria-label="Sprache auswählen">
-          <option value="de">DE</option><option value="uk">UA</option><option value="en">EN</option>
+        <span class="sr-only" data-i18n="languageLabel">Sprache auswählen</span>
+        <select id="languageSelect" aria-label="Sprache auswählen" data-i18n-aria="languageLabel">
+          <option value="de">DE</option>
+          <option value="uk">UA</option>
+          <option value="en">EN</option>
         </select>
       </label>
+
       <a class="header-cta" href="#contact" data-i18n="navCta">Reparatur anfragen <span>↗</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" data-i18n-aria="menuOpen" aria-expanded="false">☰</button>
     </div>
   </header>
 
   <main>
     <section class="hero section-wrap" id="home">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span><span data-i18n="heroEyebrow">SMARTPHONE REPARATUR · DORMAGEN</span></div>
-        <h1 data-i18n="heroTitle">Dein Smartphone.<br><em>Wieder wie neu.</em></h1>
-        <p class="hero-description" data-i18n="heroText">Sorgfältige Reparaturen für Android-Smartphones – transparent, zuverlässig und persönlich in Dormagen.</p>
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          <span data-i18n="heroEyebrow">SMARTPHONE-REPARATUR IN DORMAGEN</span>
+        </div>
+
+        <h1 data-i18n="heroTitle">Dein Smartphone. <span>Unser Service.</span></h1>
+        <p class="hero-description" data-i18n="heroText">Professionelle Reparatur von Smartphones – schnell, zuverlässig und transparent.</p>
+
         <div class="hero-buttons">
           <a class="button button-primary" href="#contact" data-i18n="heroButton">Reparatur anfragen <span>↗</span></a>
-          <a class="text-link" href="#services" data-i18n="heroLink">Leistungen entdecken <span>↓</span></a>
+          <a class="text-link" href="#services" data-i18n="heroLink">Unsere Leistungen <span>↓</span></a>
         </div>
-        <div class="hero-note"><span class="note-icon">✳</span><span data-i18n="heroNote">Erst Fehler besprechen, dann Reparatur und Preis abstimmen.</span></div>
+
+        <div class="hero-note">
+          <span class="note-icon">✳</span>
+          <span data-i18n="heroNote">Persönlicher Service und faire Preise</span>
+        </div>
       </div>
-      <div class="hero-visual" aria-label="Dekorative Smartphone-Illustration">
+
+      <div class="hero-visual" aria-label="Decorative smartphone illustration">
         <div class="visual-glow"></div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
         <div class="phone phone-back"></div>
+
         <div class="phone phone-front">
           <div class="phone-camera"></div>
           <div class="phone-screen">
             <div class="screen-label">MOBILELAB</div>
             <div class="screen-symbol">✳</div>
-            <div class="screen-caption">REPAIR<br>WITH CARE</div>
+            <div class="screen-caption" data-i18n="screenCaption">REPAIR<br>WITH CARE</div>
             <div class="screen-line"></div>
-            <div class="screen-bottom">DORMAGEN · DE</div>
+            <div class="screen-bottom" data-i18n="screenBottom">DORMAGEN · DE</div>
           </div>
         </div>
-        <div class="float-tag tag-top"><span>✦</span> <span data-i18n="visualTagTop">Careful repair</span></div>
-        <div class="float-tag tag-bottom"><span class="tag-check">✓</span> <span data-i18n="visualTagBottom">Android devices</span></div>
+
+        <div class="float-tag tag-top"><span>✦</span> <span data-i18n="visualTagTop">Präzise Reparatur</span></div>
+        <div class="float-tag tag-bottom"><span class="tag-check">✓</span> <span data-i18n="visualTagBottom">Qualität im Fokus</span></div>
         <div class="visual-index">01 / 03</div>
       </div>
-      <div class="hero-bottom"><span>01 — <span data-i18n="heroBottom">TECHNOLOGY, REPAIRED WITH CARE</span></span><span>DORMAGEN, GERMANY</span></div>
+
+      <div class="hero-bottom">
+        <span>01 — <span data-i18n="heroBottom">Dein Smartphone ist bei uns in guten Händen.</span></span>
+        <span data-i18n="heroLocation">DORMAGEN, GERMANY</span>
+      </div>
     </section>
 
     <section class="trust-strip">
-      <div><span class="strip-icon">⌁</span><span data-i18n="trust1">Sorgfältige Arbeit</span></div>
-      <div><span class="strip-icon">◈</span><span data-i18n="trust2">Transparente Absprache</span></div>
-      <div><span class="strip-icon">⌖</span><span data-i18n="trust3">Lokal in Dormagen</span></div>
+      <div><span class="strip-icon">⌁</span><span data-i18n="trust1">Zuverlässiger Service</span></div>
+      <div><span class="strip-icon">◈</span><span data-i18n="trust2">Faire Preise</span></div>
+      <div><span class="strip-icon">⌖</span><span data-i18n="trust3">Sorgfältige Arbeit</span></div>
     </section>
 
     <section class="services section-wrap" id="services">
       <div class="section-heading">
-        <div><div class="eyebrow"><span>02 /</span> <span data-i18n="servicesEyebrow">WAS WIR MACHEN</span></div><h2 data-i18n="servicesTitle">Reparatur, die<br><em>Sinn macht.</em></h2></div>
-        <p data-i18n="servicesIntro">Wir konzentrieren uns auf ausgewählte Reparaturen für Android-Geräte. Jede Anfrage beginnt mit einer kurzen Fehlerbeschreibung.</p>
+        <div>
+          <div class="eyebrow"><span>02 /</span> <span data-i18n="servicesEyebrow">UNSERE LEISTUNGEN</span></div>
+          <h2 data-i18n="servicesTitle">Was können wir reparieren?</h2>
+        </div>
+        <p data-i18n="servicesIntro">Wir kümmern uns um die häufigsten Smartphone-Defekte.</p>
       </div>
+
       <div class="service-grid">
-        <article class="service-card"><div class="service-number">01</div><div class="service-icon">▣</div><h3 data-i18n="service1Title">Displaywechsel</h3><p data-i18n="service1Text">Bei Rissen, Bildfehlern oder einem nicht reagierenden Touchscreen.</p><span class="service-arrow">↗</span></article>
-        <article class="service-card"><div class="service-number">02</div><div class="service-icon">ϟ</div><h3 data-i18n="service2Title">Akkuwechsel</h3><p data-i18n="service2Text">Wenn der Akku schnell leer wird oder das Gerät unerwartet ausgeht.</p><span class="service-arrow">↗</span></article>
-        <article class="service-card"><div class="service-number">03</div><div class="service-icon">⌁</div><h3 data-i18n="service3Title">Ladeanschluss</h3><p data-i18n="service3Text">Prüfung und Reparatur bei Ladeproblemen oder lockerem Anschluss.</p><span class="service-arrow">↗</span></article>
-        <article class="service-card"><div class="service-number">04</div><div class="service-icon">◎</div><h3 data-i18n="service4Title">Kamera & Bauteile</h3><p data-i18n="service4Text">Austausch geeigneter Kameras und weiterer modularer Komponenten.</p><span class="service-arrow">↗</span></article>
+        <article class="service-card">
+          <div class="service-number">01</div>
+          <div class="service-icon">▣</div>
+          <h3 data-i18n="service1Title">Displaywechsel</h3>
+          <p data-i18n="service1Text">Beschädigtes Display? Wir tauschen es fachgerecht aus.</p>
+          <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service-card">
+          <div class="service-number">02</div>
+          <div class="service-icon">ϟ</div>
+          <h3 data-i18n="service2Title">Akkuwechsel</h3>
+          <p data-i18n="service2Text">Wir ersetzen schwache oder defekte Akkus.</p>
+          <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service-card">
+          <div class="service-number">03</div>
+          <div class="service-icon">⌁</div>
+          <h3 data-i18n="service3Title">Ladeanschluss</h3>
+          <p data-i18n="service3Text">Probleme beim Laden? Wir prüfen und reparieren den Anschluss.</p>
+          <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service-card">
+          <div class="service-number">04</div>
+          <div class="service-icon">◎</div>
+          <h3 data-i18n="service4Title">Kamera und weitere Reparaturen</h3>
+          <p data-i18n="service4Text">Wir helfen auch bei Kamera- und anderen Hardwareproblemen.</p>
+          <span class="service-arrow">↗</span>
+        </article>
       </div>
-      <p class="service-footnote" data-i18n="serviceFootnote">Verfügbarkeit und Preis hängen vom Modell und Fehlerbild ab. Nicht jedes Gerät oder jeder Schaden kann repariert werden.</p>
+
+      <p class="service-footnote" data-i18n="serviceFootnote">Kontaktiere uns, um die Reparaturmöglichkeiten für dein Modell zu erfahren.</p>
+    </section>
+
+    <section class="pricing section-wrap" id="pricing">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span>03 /</span> <span data-i18n="priceEyebrow">PREISE</span></div>
+          <h2 data-i18n="priceTitle">Unsere <em>Preise.</em></h2>
+        </div>
+        <p data-i18n="priceIntro">Transparente Startpreise für ausgewählte Reparaturen.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="price-card">
+          <div class="price-icon">▣</div>
+          <h3 data-i18n="priceDisplay">Displaywechsel</h3>
+          <div class="price-value">ab 49 €</div>
+          <p data-i18n="priceDisplayText">Austausch eines beschädigten Displays.</p>
+        </article>
+
+        <article class="price-card">
+          <div class="price-icon">ϟ</div>
+          <h3 data-i18n="priceBattery">Akkuwechsel</h3>
+          <div class="price-value">ab 39 €</div>
+          <p data-i18n="priceBatteryText">Austausch eines schwachen Akkus.</p>
+        </article>
+
+        <article class="price-card">
+          <div class="price-icon">⌁</div>
+          <h3 data-i18n="pricePort">Ladeanschluss</h3>
+          <div class="price-value">ab 39 €</div>
+          <p data-i18n="pricePortText">Reparatur oder Austausch des Anschlusses.</p>
+        </article>
+
+        <article class="price-card">
+          <div class="price-icon">◎</div>
+          <h3 data-i18n="priceCamera">Kamerawechsel</h3>
+          <div class="price-value">ab 29 €</div>
+          <p data-i18n="priceCameraText">Austausch einer defekten Kamera.</p>
+        </article>
+      </div>
+
+      <div class="price-note">
+        <span>✳</span>
+        <p data-i18n="priceNote">Diagnose ab 15 €. Der endgültige Preis hängt vom Modell, Defekt und Ersatzteil ab. Der Preis wird vor der Reparatur bestätigt.</p>
+      </div>
     </section>
 
     <section class="about-section" id="about">
-
-<section class="pricing section-wrap" id="pricing">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">
-        <span>03 /</span>
-        <span data-i18n="priceEyebrow">PREISE</span>
-      </div>
-      <h2 data-i18n="priceTitle">Unsere <em>Preise.</em></h2>
-    </div>
-    <p data-i18n="priceIntro">
-      Transparente Startpreise für ausgewählte Reparaturen.
-    </p>
-  </div>
-
-  <div class="price-grid">
-    <article class="price-card">
-      <div class="price-icon">▣</div>
-      <h3 data-i18n="priceDisplay">Displaywechsel</h3>
-      <div class="price-value">ab 49 €</div>
-      <p data-i18n="priceDisplayText">Austausch eines beschädigten Displays.</p>
-    </article>
-
-    <article class="price-card">
-      <div class="price-icon">ϟ</div>
-      <h3 data-i18n="priceBattery">Akkuwechsel</h3>
-      <div class="price-value">ab 39 €</div>
-      <p data-i18n="priceBatteryText">Austausch eines schwachen Akkus.</p>
-    </article>
-
-    <article class="price-card">
-      <div class="price-icon">⌁</div>
-      <h3 data-i18n="pricePort">Ladeanschluss</h3>
-      <div class="price-value">ab 39 €</div>
-      <p data-i18n="pricePortText">Reparatur oder Austausch des Anschlusses.</p>
-    </article>
-
-    <article class="price-card">
-      <div class="price-icon">◎</div>
-      <h3 data-i18n="priceCamera">Kamerawechsel</h3>
-      <div class="price-value">ab 29 €</div>
-      <p data-i18n="priceCameraText">Austausch einer defekten Kamera.</p>
-    </article>
-  </div>
-
-  <div class="price-note">
-    <span>✳</span>
-    <p data-i18n="priceNote">
-      Diagnose ab 15 €. Der endgültige Preis hängt vom Modell,
-      Defekt und Ersatzteil ab. Der Preis wird vor der Reparatur bestätigt.
-    </p>
-  </div>
-</section>
-
       <div class="about-inner section-wrap">
-        <div class="about-art"><div class="about-orb"></div><div class="about-cross">+</div><div class="about-label">MOBILELAB<br><span>EST. DORMAGEN</span></div></div>
-        <div class="about-copy"><div class="eyebrow"><span>03 /</span> <span data-i18n="aboutEyebrow">DER ANSATZ</span></div><h2 data-i18n="aboutTitle">Technik verstehen.<br><em>Sauber reparieren.</em></h2><p data-i18n="aboutText">MobileLab steht für einen sorgfältigen und ehrlichen Umgang mit deinem Gerät. Wir erklären, was geprüft werden muss, besprechen mögliche Lösungen und stimmen Kosten vor einer Reparatur mit dir ab.</p><div class="about-points"><div><b>01</b><span data-i18n="aboutPoint1">Fehler gemeinsam eingrenzen</span></div><div><b>02</b><span data-i18n="aboutPoint2">Mögliche Lösung besprechen</span></div><div><b>03</b><span data-i18n="aboutPoint3">Erst nach Freigabe reparieren</span></div></div></div>
+        <div class="about-art">
+          <div class="about-orb"></div>
+          <div class="about-cross">+</div>
+          <div class="about-label">MOBILELAB<br><span data-i18n="aboutEst">EST. DORMAGEN</span></div>
+        </div>
+
+        <div class="about-copy">
+          <div class="eyebrow"><span>04 /</span> <span data-i18n="aboutEyebrow">ÜBER MOBILELAB</span></div>
+          <h2 data-i18n="aboutTitle">Technik verstehen. <em>Sauber reparieren.</em></h2>
+          <p data-i18n="aboutText">MobileLab steht für einen sorgfältigen und ehrlichen Umgang mit deinem Gerät. Wir erklären, was geprüft werden muss, besprechen mögliche Lösungen und stimmen Kosten vor einer Reparatur mit dir ab.</p>
+
+          <div class="about-points">
+            <div><b>01</b><span data-i18n="aboutPoint1">Fehler gemeinsam eingrenzen</span></div>
+            <div><b>02</b><span data-i18n="aboutPoint2">Mögliche Lösung besprechen</span></div>
+            <div><b>03</b><span data-i18n="aboutPoint3">Erst nach Freigabe reparieren</span></div>
+          </div>
+        </div>
       </div>
     </section>
-<section class="repair-status section-wrap" id="repair-status">
-  <div class="status-content">
-    <div class="eyebrow">
-      <span>05 /</span>
-      <span>REPAIR TRACKING</span>
-    </div>
 
-    <h2>Статус твого<br><em>ремонту.</em></h2>
+    <section class="repair-status section-wrap" id="repair-status">
+      <div class="status-content">
+        <div class="eyebrow">
+          <span>05 /</span>
+          <span data-i18n="trackingEyebrow">REPARATURSTATUS</span>
+        </div>
 
-    <p>
-      Введи номер замовлення, щоб перевірити поточний
-      етап ремонту свого смартфона.
-    </p>
+        <h2 data-i18n="statusTitle">Status deiner<br><em>Reparatur.</em></h2>
+        <p data-i18n="statusIntro">Gib deine Auftragsnummer ein, um den aktuellen Reparaturstatus deines Smartphones zu prüfen.</p>
 
-    <form id="statusForm" class="status-form">
-      <input
-        type="text"
-        id="repairNumber"
-        placeholder="Наприклад, ML-2026-001"
-        required
-      >
+        <form id="statusForm" class="status-form">
+          <input
+            type="text"
+            id="repairNumber"
+            placeholder="Zum Beispiel ML-2026-001"
+            data-i18n-placeholder="statusPlaceholder"
+            required
+          >
+          <button class="button button-primary" type="submit" data-i18n="statusButton">Status prüfen ↗</button>
+        </form>
 
-      <button class="button button-primary" type="submit">
-        Перевірити статус ↗
-      </button>
-    </form>
+        <div id="statusResult" class="status-result" aria-live="polite"></div>
+      </div>
+    </section>
 
-    <div id="statusResult" class="status-result" aria-live="polite"></div>
-  </div>
-</section>
     <section class="contact section-wrap" id="contact">
       <div class="contact-panel">
-        <div class="contact-copy"><div class="eyebrow"><span>04 /</span> <span data-i18n="contactEyebrow">DER NÄCHSTE SCHRITT</span></div><h2 data-i18n="contactTitle">Erzähl uns,<br><em>was passiert ist.</em></h2><p data-i18n="contactText">Schick uns dein Gerätemodell und eine kurze Beschreibung des Problems. Wir melden uns, um die nächsten Schritte zu besprechen.</p><div class="location-line"><span>⌖</span><span>Dormagen, Deutschland</span></div></div>
-       <form class="contact-form" id="contactForm">
-
-  <label>
-    <span data-i18n="formName">Ваше ім'я</span>
-    <input name="name" type="text" required
-      placeholder="Ваше ім'я">
-  </label>
-
-  <label>
-    <span data-i18n="formPhone">Номер телефону</span>
-    <input name="phone" type="tel" required
-      placeholder="+49">
-  </label>
-
-  <label>
-    <span data-i18n="formBrand">Виробник</span>
-    <select name="brand" required>
-      <option value="">Оберіть виробника</option>
-      <option>Samsung</option>
-      <option>Xiaomi</option>
-      <option>Redmi</option>
-      <option>POCO</option>
-      <option>Google</option>
-      <option>Motorola</option>
-      <option>Huawei</option>
-      <option>Інший</option>
-    </select>
-  </label>
-
-  <label>
-    <span data-i18n="formModel">Модель телефону</span>
-    <input name="model" type="text" required
-      placeholder="Наприклад, Samsung Galaxy A54">
-  </label>
-
-  <label>
-    <span data-i18n="formIssue">Тип несправності</span>
-    <select name="issue" required>
-      <option value="">Оберіть проблему</option>
-      <option>Розбитий дисплей</option>
-      <option>Заміна акумулятора</option>
-      <option>Проблеми із зарядкою</option>
-      <option>Несправність камери</option>
-      <option>Пошкодження водою</option>
-      <option>Телефон не вмикається</option>
-      <option>Проблеми зі звуком</option>
-      <option>Інша несправність</option>
-    </select>
-  </label>
-
-  <label>
-    <span data-i18n="formProblem">Опишіть проблему</span>
-    <textarea name="problem" rows="4" required
-      placeholder="Опишіть, що сталося з телефоном..."></textarea>
-  </label>
-
-  <button class="button button-primary form-submit" type="submit">
-    <span data-i18n="formSubmit">Надіслати заявку</span>
-    <span>↗</span>
-  </button>
-
-  <p class="form-hint" data-i18n="formHint">
-    Після відправлення заявки ти отримаєш номер замовлення.
-  </p>
-
-  <p class="form-status" id="formStatus" role="status"></p>
-
-</form>
-
-<div class="floating-contacts">
-  <a
-    class="floating-contact whatsapp"
-    href="https://wa.me/380689719636"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    WhatsApp ↗
-  </a>
-
-  <a
-    class="floating-contact telegram"
-    href="https://t.me/+380689719636"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Telegram ↗
-  </a>
-
-<a
-  class="floating-contact call-button"
-  href="tel:+380689719636"
->
-  ☎ Зателефонувати
-</a>
-
-</div>
-<script>
-  // Тут буде код статусу ремонту
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("statusForm");
-  const input = document.getElementById("repairNumber");
-  const result = document.getElementById("statusResult");
-
-  if (!form || !input || !result) return;
-
-  const orders = {
-    "ML-2026-001": {
-      status: "Виконується ремонт",
-      description: "Наш майстер зараз ремонтує ваш смартфон.",
-      stage: 4
-    },
-    "ML-2026-002": {
-      status: "Очікуємо запчастини",
-      description: "Необхідні запчастини вже замовлені.",
-      stage: 3
-    },
-    "ML-2026-003": {
-      status: "Ремонт завершено",
-      description: "Ваш смартфон готовий до видачі.",
-      stage: 6
-    }
-  };
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const number = input.value.trim().toUpperCase();
-    const order = orders[number];
-
-    if (!order) {
-      result.textContent = "Замовлення не знайдено.";
-      return;
-    }
-
-    const progress = Array.from({ length: 6 }, (_, i) =>
-      `<span class="${i < order.stage ? "active" : ""}"></span>`
-    ).join("");
-
-    result.innerHTML = `
-      <div class="status-card">
-        <h3>${order.status}</h3>
-        <p>${order.description}</p>
-        <div class="status-progress">${progress}</div>
-        <div class="status-progress-label">
-          Етап ${order.stage} із 6
+        <div class="contact-copy">
+          <div class="eyebrow"><span>06 /</span> <span data-i18n="contactEyebrow">DER NÄCHSTE SCHRITT</span></div>
+          <h2 data-i18n="contactTitle">Erzähl uns,<br><em>was passiert ist.</em></h2>
+          <p data-i18n="contactText">Schick uns dein Gerätemodell und eine kurze Beschreibung des Problems. Wir melden uns, um die nächsten Schritte zu besprechen.</p>
+          <div class="location-line"><span>⌖</span><span data-i18n="locationText">Dormagen, Deutschland</span></div>
         </div>
-        <small>Номер замовлення: ${number}</small>
+
+        <form class="contact-form" id="contactForm">
+          <label>
+            <span data-i18n="formName">Dein Name</span>
+            <input name="name" type="text" required placeholder="Dein Name" data-i18n-placeholder="formNamePlaceholder">
+          </label>
+
+          <label>
+            <span data-i18n="formPhone">Telefonnummer</span>
+            <input name="phone" type="tel" required placeholder="+49" data-i18n-placeholder="formPhonePlaceholder">
+          </label>
+
+          <label>
+            <span data-i18n="formBrand">Hersteller</span>
+            <select name="brand" required>
+              <option value="" data-i18n="brandChoose">Hersteller auswählen</option>
+              <option value="Samsung">Samsung</option>
+              <option value="Xiaomi">Xiaomi</option>
+              <option value="Redmi">Redmi</option>
+              <option value="POCO">POCO</option>
+              <option value="Google">Google</option>
+              <option value="Motorola">Motorola</option>
+              <option value="Huawei">Huawei</option>
+              <option value="Інший" data-i18n="brandOther">Andere Marke</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-i18n="formModel">Telefonmodell</span>
+            <input name="model" type="text" required placeholder="Zum Beispiel Samsung Galaxy A54" data-i18n-placeholder="formModelPlaceholder">
+          </label>
+
+          <label>
+            <span data-i18n="formIssue">Art des Defekts</span>
+            <select name="issue" required>
+              <option value="" data-i18n="issueChoose">Problem auswählen</option>
+              <option value="Розбитий дисплей" data-i18n="issueScreen">Display beschädigt</option>
+              <option value="Заміна акумулятора" data-i18n="issueBattery">Akkuwechsel</option>
+              <option value="Проблеми із зарядкою" data-i18n="issueCharging">Ladeprobleme</option>
+              <option value="Несправність камери" data-i18n="issueCamera">Kameradefekt</option>
+              <option value="Пошкодження водою" data-i18n="issueWater">Wasserschaden</option>
+              <option value="Телефон не вмикається" data-i18n="issuePower">Telefon lässt sich nicht einschalten</option>
+              <option value="Проблеми зі звуком" data-i18n="issueSound">Soundprobleme</option>
+              <option value="Інша несправність" data-i18n="issueOther">Anderer Defekt</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-i18n="formProblem">Beschreibe das Problem</span>
+            <textarea name="problem" rows="4" required placeholder="Beschreibe, was mit deinem Smartphone passiert ist …" data-i18n-placeholder="formProblemPlaceholder"></textarea>
+          </label>
+
+          <button class="button button-primary form-submit" type="submit">
+            <span data-i18n="formSubmit">Reparaturanfrage senden</span>
+            <span>↗</span>
+          </button>
+
+          <p class="form-hint" data-i18n="formHint">Nach dem Absenden erhältst du eine Auftragsnummer.</p>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+
+        <div class="floating-contacts">
+          <a class="floating-contact whatsapp" href="https://wa.me/380689719636" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="whatsappLabel">WhatsApp</span> ↗
+          </a>
+
+          <a class="floating-contact telegram" href="https://t.me/+380689719636" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="telegramLabel">Telegram</span> ↗
+          </a>
+
+          <a class="floating-contact call-button" href="tel:+380689719636">
+            <span data-i18n="callLabel">☎ Anrufen</span>
+          </a>
+        </div>
       </div>
-    `;
-  });
-});
-</script>        
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> MobileLab</span>
+    <span data-i18n="footerText">Smartphone Service · Dormagen</span>
+  </footer>
 </body>
 </html>
