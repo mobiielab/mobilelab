@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -10,9 +11,13 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      padding: 30px;
+      padding: 24px;
       background: #101318;
       color: white;
       font-family: Arial, sans-serif;
@@ -48,6 +53,12 @@
       cursor: wait;
     }
 
+    button.secondary {
+      background: #303b49;
+      color: white;
+      border-color: #536171;
+    }
+
     .panel, .order {
       background: #1b222c;
       padding: 20px;
@@ -55,13 +66,78 @@
       border-radius: 12px;
     }
 
-    .order input, .order select {
-      width: 100%;
-      box-sizing: border-box;
+    .hidden {
+      display: none !important;
     }
 
-    .hidden {
-      display: none;
+    .muted {
+      color: #aab4c0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .notification-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bell-button {
+      position: relative;
+      background: #263443;
+      color: white;
+      border: 1px solid #536171;
+      font-size: 19px;
+      min-width: 54px;
+    }
+
+    .bell-count {
+      position: absolute;
+      top: -9px;
+      right: -9px;
+      background: #ff5353;
+      color: white;
+      border-radius: 20px;
+      min-width: 21px;
+      height: 21px;
+      padding: 2px 5px;
+      font-size: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .sound-button {
+      background: #303b49;
+      color: white;
+      border: 1px solid #536171;
+    }
+
+    .connection {
+      font-size: 13px;
+      margin: 8px 0;
+    }
+
+    .connection.online {
+      color: #70e6a1;
+    }
+
+    .connection.offline {
+      color: #ff8888;
+    }
+
+    #orderSearch {
+      width: 100%;
+      padding: 16px;
+      margin: 15px 0;
     }
 
     #orders {
@@ -69,19 +145,97 @@
       gap: 12px;
     }
 
-    .muted {
-      color: #aab4c0;
-    }
-
-    #orderSearch {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 16px;
-      margin: 15px 0;
+    .order {
+      border: 1px solid #35404d;
+      transition: border-color 0.2s, background 0.2s;
     }
 
     .order h3 {
       color: #8de5ff;
+    }
+
+    .order input, .order select {
+      width: 100%;
+      display: block;
+      margin: 8px 0 15px;
+    }
+
+    .order label {
+      display: block;
+      color: #c3ceda;
+      margin-top: 12px;
+    }
+
+    .order.new-order {
+      border: 2px solid #36d99a;
+      background: #1c302c;
+    }
+
+    .new-label {
+      display: inline-block;
+      background: #36d99a;
+      color: #10251c;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 9px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .order-date {
+      color: #aab4c0;
+      font-size: 13px;
+    }
+
+    #toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      max-width: 360px;
+      background: #203d34;
+      border: 1px solid #36d99a;
+      color: white;
+      padding: 16px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px #0008;
+      z-index: 1000;
+      display: none;
+    }
+
+    #toast strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #70e6a1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px;
+      color: #aab4c0;
+      background: #1b222c;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px;
+      }
+
+      .panel, .order {
+        padding: 15px;
+      }
+
+      .topbar {
+        align-items: stretch;
+      }
+
+      .notification-controls {
+        width: 100%;
+      }
+
+      .notification-controls button {
+        flex: 1;
+      }
     }
   </style>
 </head>
@@ -120,21 +274,47 @@
     <p id="loginMessage"></p>
   </section>
 
+
   <!-- ADMIN PANEL -->
   <section id="dashboard" class="hidden">
 
-    <button id="logoutButton">Вийти</button>
+    <div class="topbar">
+      <div>
+        <h2>Замовлення</h2>
+        <p id="connectionStatus" class="connection offline">
+          ● Підключення...
+        </p>
+      </div>
 
-    <h2>Замовлення</h2>
+      <div class="notification-controls">
 
-    <!-- SEARCH -->
+        <button id="bellButton" class="bell-button" title="Нові замовлення">
+          ♫
+          <span id="bellCount" class="bell-count hidden">0</span>
+        </button>
+
+        <button id="soundButton" class="sound-button">
+          🔕 Звук вимкнено
+        </button>
+
+        <button id="readButton" class="secondary">
+          Позначити прочитаними
+        </button>
+
+        <button id="logoutButton" class="secondary">
+          Вийти
+        </button>
+
+      </div>
+    </div>
+
+    <p id="message" class="muted"></p>
+
     <input
       id="orderSearch"
       type="search"
       placeholder="Пошук за номером, ім'ям або телефоном..."
     >
-
-    <p id="message" class="muted"></p>
 
     <div id="orders"></div>
 
@@ -142,11 +322,57 @@
 
 </div>
 
+<div id="toast" role="status" aria-live="polite">
+  <strong>Нове замовлення!</strong>
+  <span id="toastText"></span>
+</div>
+
+
 <script>
+"use strict";
+
+
+// ======================================
+// SUPABASE
+// ======================================
+
 const db = window.supabase.createClient(
   "https://vjceeshhhvbfrgzyzcdz.supabase.co",
   "sb_publishable_DntJHL05jsopAznelMj_kw_dYUKZQb5"
 );
+
+
+// ======================================
+// ELEMENTS
+// ======================================
+
+const loginPanel = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+
+const loginMessage = document.getElementById("loginMessage");
+const message = document.getElementById("message");
+
+const ordersBox = document.getElementById("orders");
+const searchInput = document.getElementById("orderSearch");
+
+const bellButton = document.getElementById("bellButton");
+const bellCount = document.getElementById("bellCount");
+
+const soundButton = document.getElementById("soundButton");
+const readButton = document.getElementById("readButton");
+
+const toast = document.getElementById("toast");
+const toastText = document.getElementById("toastText");
+
+const connectionStatus =
+  document.getElementById("connectionStatus");
+
+const loginButton = document.getElementById("loginButton");
+
+
+// ======================================
+// STATUSES
+// ======================================
 
 const statuses = [
   "Заявку прийнято",
@@ -157,94 +383,126 @@ const statuses = [
   "Ремонт завершено"
 ];
 
-const loginPanel = document.getElementById("login");
-const dashboard = document.getElementById("dashboard");
-const loginMessage = document.getElementById("loginMessage");
-const message = document.getElementById("message");
-const ordersBox = document.getElementById("orders");
-const searchInput = document.getElementById("orderSearch");
+
+// ======================================
+// STATE
+// ======================================
 
 let allOrders = [];
 
-document.getElementById("loginButton")
-  .addEventListener("click", login);
+let realtimeChannel = null;
+
+let toastTimer = null;
+
+let audioContext = null;
+
+let soundEnabled =
+  localStorage.getItem("mobilelab-admin-sound") === "true";
+
+let unreadOrders = new Set();
+
+try {
+  const savedUnread = JSON.parse(
+    localStorage.getItem("mobilelab-admin-unread") || "[]"
+  );
+
+  if (Array.isArray(savedUnread)) {
+    unreadOrders = new Set(
+      savedUnread.filter(value => typeof value === "string")
+    );
+  }
+} catch (error) {
+  unreadOrders = new Set();
+}
+
+
+// ======================================
+// LOGIN AND LOGOUT
+// ======================================
+
+loginButton.addEventListener("click", login);
 
 document.getElementById("logoutButton")
   .addEventListener("click", logout);
 
-// SEARCH
-searchInput.addEventListener("input", filterOrders);
-
-function filterOrders() {
-  const query = searchInput.value
-    .trim()
-    .toLowerCase();
-
-  const cards = document.querySelectorAll("#orders .order");
-
-  let visibleCount = 0;
-
-  cards.forEach(card => {
-    const text = card.textContent.toLowerCase();
-
-    const matches = text.includes(query);
-
-    card.style.display = matches ? "" : "none";
-
-    if (matches) visibleCount++;
+document.getElementById("password")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      login();
+    }
   });
 
-  if (query && visibleCount === 0) {
-    message.textContent = "Замовлень не знайдено.";
-  } else {
-    message.textContent =
-      "Показано замовлень: " + visibleCount +
-      " із " + allOrders.length;
-  }
-}
 
-// LOGIN
 async function login() {
+  loginButton.disabled = true;
   loginMessage.textContent = "Входимо...";
 
-  const { error } = await db.auth.signInWithPassword({
-    email: document.getElementById("email").value.trim(),
-    password: document.getElementById("password").value
-  });
+  try {
+    const { error } = await db.auth.signInWithPassword({
+      email: document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value
+    });
 
-  if (error) {
+    if (error) {
+      throw error;
+    }
+
+    await showDashboard();
+
+  } catch (error) {
     loginMessage.textContent =
       "Помилка входу: " + error.message;
-    return;
-  }
 
-  await showDashboard();
+  } finally {
+    loginButton.disabled = false;
+  }
 }
 
-// LOGOUT
+
 async function logout() {
+  stopRealtime();
+
   await db.auth.signOut();
 
   allOrders = [];
+  unreadOrders.clear();
+
+  saveUnread();
+
   ordersBox.replaceChildren();
 
   dashboard.classList.add("hidden");
   loginPanel.classList.remove("hidden");
+
+  updateBell();
+
+  loginMessage.textContent = "Ви вийшли з облікового запису.";
 }
 
-// SHOW ADMIN PANEL
+
+// ======================================
+// DASHBOARD
+// ======================================
+
 async function showDashboard() {
   loginPanel.classList.add("hidden");
   dashboard.classList.remove("hidden");
 
+  updateSoundButton();
+  updateBell();
+
   await loadOrders();
+
+  startRealtime();
 }
 
+
+// ======================================
 // LOAD ORDERS
+// ======================================
+
 async function loadOrders() {
   message.textContent = "Завантаження замовлень...";
-
-  ordersBox.replaceChildren();
 
   const { data, error } = await db
     .from("repair_orders")
@@ -269,14 +527,40 @@ async function loadOrders() {
 
   allOrders = data || [];
 
+  renderOrders();
+}
+
+
+// ======================================
+// RENDER ORDERS
+// ======================================
+
+function renderOrders() {
+  ordersBox.replaceChildren();
+
   if (allOrders.length === 0) {
-    message.textContent = "Замовлень поки немає.";
+    ordersBox.innerHTML =
+      '<div class="empty-state">Замовлень поки немає.</div>';
+
+    message.textContent = "";
     return;
   }
 
   allOrders.forEach(order => {
     const card = document.createElement("article");
+
     card.className = "order";
+
+    if (unreadOrders.has(order.order_number)) {
+      card.classList.add("new-order");
+    }
+
+    if (unreadOrders.has(order.order_number)) {
+      const badge = document.createElement("span");
+      badge.className = "new-label";
+      badge.textContent = "НОВА ЗАЯВКА";
+      card.appendChild(badge);
+    }
 
     const title = document.createElement("h3");
     title.textContent = order.order_number;
@@ -296,6 +580,11 @@ async function loadOrders() {
     const issue = document.createElement("p");
     issue.textContent =
       "Проблема: " + order.issue;
+
+    const date = document.createElement("p");
+    date.className = "order-date";
+    date.textContent =
+      "Дата: " + new Date(order.created_at).toLocaleString("uk-UA");
 
     const statusLabel = document.createElement("label");
     statusLabel.textContent = "Статус ремонту";
@@ -337,6 +626,7 @@ async function loadOrders() {
       phone,
       device,
       issue,
+      date,
       statusLabel,
       status,
       noteLabel,
@@ -350,7 +640,340 @@ async function loadOrders() {
   filterOrders();
 }
 
+
+// ======================================
+// SEARCH
+// ======================================
+
+searchInput.addEventListener("input", filterOrders);
+
+function filterOrders() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  const cards = document.querySelectorAll("#orders .order");
+
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const matches =
+      card.textContent.toLowerCase().includes(query);
+
+    card.style.display = matches ? "" : "none";
+
+    if (matches) {
+      visibleCount++;
+    }
+  });
+
+  if (query && visibleCount === 0) {
+    message.textContent = "Замовлень не знайдено.";
+  } else {
+    message.textContent =
+      "Показано замовлень: " + visibleCount +
+      " із " + allOrders.length;
+  }
+}
+
+
+// ======================================
+// REALTIME SUBSCRIPTION
+// ======================================
+
+function startRealtime() {
+  stopRealtime();
+
+  connectionStatus.textContent = "● Підключення до сповіщень...";
+  connectionStatus.className = "connection";
+
+  realtimeChannel = db
+    .channel("mobilelab-repair-orders")
+
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "repair_orders"
+      },
+      payload => {
+        handleNewOrder(payload.new);
+      }
+    )
+
+    .subscribe((status, error) => {
+      if (status === "SUBSCRIBED") {
+        connectionStatus.textContent =
+          "● Сповіщення активні";
+
+        connectionStatus.className =
+          "connection online";
+
+      } else if (
+        status === "CHANNEL_ERROR" ||
+        status === "TIMED_OUT" ||
+        status === "CLOSED"
+      ) {
+        connectionStatus.textContent =
+          "● Немає з'єднання зі сповіщеннями";
+
+        connectionStatus.className =
+          "connection offline";
+
+        if (error) {
+          console.error("Realtime error:", error);
+        }
+      }
+    });
+}
+
+
+function stopRealtime() {
+  if (realtimeChannel) {
+    db.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
+
+  connectionStatus.textContent =
+    "● Сповіщення неактивні";
+
+  connectionStatus.className =
+    "connection offline";
+}
+
+
+// ======================================
+// HANDLE NEW ORDER
+// ======================================
+
+async function handleNewOrder(order) {
+  if (!order || !order.order_number) {
+    return;
+  }
+
+  // Ignore duplicate events
+  if (allOrders.some(item =>
+    item.order_number === order.order_number
+  )) {
+    return;
+  }
+
+  unreadOrders.add(order.order_number);
+
+  saveUnread();
+  updateBell();
+
+  showToast(order);
+
+  playNotificationSound();
+
+  if ("Notification" in window &&
+      Notification.permission === "granted") {
+
+    try {
+      new Notification("MobileLab — нове замовлення", {
+        body:
+          order.order_number +
+          " · " +
+          order.customer_name,
+        tag: order.order_number
+      });
+    } catch (error) {
+      console.log("Browser notification unavailable:", error);
+    }
+  }
+
+  await loadOrders();
+}
+
+
+// ======================================
+// UNREAD ORDERS
+// ======================================
+
+function saveUnread() {
+  localStorage.setItem(
+    "mobilelab-admin-unread",
+    JSON.stringify([...unreadOrders])
+  );
+}
+
+
+function updateBell() {
+  const count = unreadOrders.size;
+
+  bellCount.textContent = count > 99 ? "99+" : count;
+
+  bellCount.classList.toggle("hidden", count === 0);
+
+  bellButton.title =
+    "Непрочитані заявки: " + count;
+}
+
+
+bellButton.addEventListener("click", () => {
+  const firstUnread = [...unreadOrders][0];
+
+  if (!firstUnread) {
+    alert("Нових непрочитаних заявок немає.");
+    return;
+  }
+
+  const cards = document.querySelectorAll("#orders .order");
+
+  const target = [...cards].find(card =>
+    card.querySelector("h3")?.textContent === firstUnread
+  );
+
+  if (target) {
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    target.style.outline = "2px solid #8de5ff";
+
+    setTimeout(() => {
+      target.style.outline = "";
+    }, 2000);
+  }
+});
+
+
+readButton.addEventListener("click", () => {
+  if (unreadOrders.size === 0) {
+    alert("Немає нових заявок для позначення.");
+    return;
+  }
+
+  unreadOrders.clear();
+
+  saveUnread();
+  updateBell();
+  renderOrders();
+
+  alert("Усі заявки позначено як прочитані.");
+});
+
+
+// ======================================
+// SOUND SETTINGS
+// ======================================
+
+function updateSoundButton() {
+  soundButton.textContent = soundEnabled
+    ? "🔔 Звук увімкнено"
+    : "🔕 Звук вимкнено";
+}
+
+
+soundButton.addEventListener("click", async () => {
+  soundEnabled = !soundEnabled;
+
+  localStorage.setItem(
+    "mobilelab-admin-sound",
+    String(soundEnabled)
+  );
+
+  if (soundEnabled) {
+    try {
+      await playTone(true);
+      soundButton.textContent = "🔔 Звук увімкнено";
+    } catch (error) {
+      soundEnabled = false;
+      localStorage.setItem("mobilelab-admin-sound", "false");
+      updateSoundButton();
+
+      alert("Браузер не дозволив увімкнути звук. Спробуй ще раз.");
+      return;
+    }
+  } else {
+    updateSoundButton();
+  }
+});
+
+
+async function playTone(testOnly = false) {
+  if (!soundEnabled && !testOnly) {
+    return;
+  }
+
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    return;
+  }
+
+  if (!audioContext) {
+    audioContext = new AudioContextClass();
+  }
+
+  if (audioContext.state === "suspended") {
+    await audioContext.resume();
+  }
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = 880;
+
+  gain.gain.setValueAtTime(
+    0.0001,
+    audioContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.16,
+    audioContext.currentTime + 0.03
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime + 0.35
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.36);
+}
+
+
+function playNotificationSound() {
+  if (soundEnabled) {
+    playTone().catch(error => {
+      console.log("Sound notification unavailable:", error);
+    });
+  }
+}
+
+
+// ======================================
+// TOAST
+// ======================================
+
+function showToast(order) {
+  toastText.textContent =
+    order.order_number +
+    " — " +
+    order.customer_name;
+
+  toast.style.display = "block";
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 7000);
+}
+
+
+// ======================================
 // SAVE ORDER
+// ======================================
+
 async function saveOrder(orderNumber, status, note, button) {
   button.disabled = true;
   button.textContent = "Зберігаємо...";
@@ -366,6 +989,7 @@ async function saveOrder(orderNumber, status, note, button) {
 
   if (error) {
     alert("Не вдалося зберегти: " + error.message);
+
     button.disabled = false;
     button.textContent = "Зберегти зміни";
     return;
@@ -376,7 +1000,11 @@ async function saveOrder(orderNumber, status, note, button) {
   await loadOrders();
 }
 
+
+// ======================================
 // CHECK SESSION
+// ======================================
+
 async function checkSession() {
   const { data, error } = await db.auth.getSession();
 
@@ -390,8 +1018,35 @@ async function checkSession() {
   }
 }
 
+
+// ======================================
+// AUTH STATE
+// ======================================
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") {
+    stopRealtime();
+
+    allOrders = [];
+    ordersBox.replaceChildren();
+
+    dashboard.classList.add("hidden");
+    loginPanel.classList.remove("hidden");
+  }
+});
+
+
+// ======================================
+// START
+// ======================================
+
+updateSoundButton();
+updateBell();
+
 checkSession();
+
 </script>
 
 </body>
 </html>
+
