@@ -13,6 +13,7 @@ const translations = {
 
     navServices: "Leistungen",
     navAbout: "Über uns",
+    navReviews: "Bewertungen",
     navContact: "Kontakt",
     navCta: "Reparatur anfragen",
 
@@ -116,6 +117,25 @@ const translations = {
     whatsappLabel: "WhatsApp",
     telegramLabel: "Telegram",
     callLabel: "☎ Anrufen",
+
+    reviewsEyebrow: "KUNDENSTIMMEN",
+    reviewsTitle: "Echte Erfahrungen. <em>Ehrliche Stimmen.</em>",
+    reviewsIntro: "Teile deine Erfahrung mit MobileLab.",
+    reviewsLoading: "Bewertungen werden geladen...",
+    reviewsEmpty: "Noch keine veröffentlichten Bewertungen.",
+    reviewsError: "Bewertungen konnten nicht geladen werden.",
+    reviewFormTitle: "Bewertung abgeben",
+    reviewFormIntro: "Deine Bewertung wird vor der Veröffentlichung geprüft.",
+    reviewNameLabel: "Dein Name",
+    reviewNamePlaceholder: "Dein Name",
+    reviewRatingLabel: "Deine Bewertung",
+    reviewTextLabel: "Dein Kommentar",
+    reviewTextPlaceholder: "Wie war deine Erfahrung mit MobileLab?",
+    reviewSubmit: "Bewertung senden",
+    reviewSending: "Bewertung wird gesendet...",
+    reviewSuccess: "Danke! Deine Bewertung wurde zur Prüfung gesendet.",
+    reviewError: "Die Bewertung konnte nicht gesendet werden. Bitte versuche es erneut.",
+
     footerText: "Smartphone Service · Dormagen"
   },
 
@@ -130,6 +150,7 @@ const translations = {
 
     navServices: "Послуги",
     navAbout: "Про нас",
+    navReviews: "Відгуки",
     navContact: "Контакти",
     navCta: "Замовити ремонт",
 
@@ -233,6 +254,25 @@ const translations = {
     whatsappLabel: "WhatsApp",
     telegramLabel: "Telegram",
     callLabel: "☎ Зателефонувати",
+
+    reviewsEyebrow: "ВІДГУКИ КЛІЄНТІВ",
+    reviewsTitle: "Справжній досвід. <em>Чесні відгуки.</em>",
+    reviewsIntro: "Поділися своїм досвідом із MobileLab.",
+    reviewsLoading: "Завантажуємо відгуки...",
+    reviewsEmpty: "Опублікованих відгуків поки немає.",
+    reviewsError: "Не вдалося завантажити відгуки.",
+    reviewFormTitle: "Залишити відгук",
+    reviewFormIntro: "Перед публікацією відгук проходить перевірку.",
+    reviewNameLabel: "Твоє ім’я",
+    reviewNamePlaceholder: "Твоє ім’я",
+    reviewRatingLabel: "Твоя оцінка",
+    reviewTextLabel: "Твій коментар",
+    reviewTextPlaceholder: "Поділися враженнями про MobileLab...",
+    reviewSubmit: "Надіслати відгук",
+    reviewSending: "Надсилаємо відгук...",
+    reviewSuccess: "Дякуємо! Відгук надіслано на перевірку.",
+    reviewError: "Не вдалося надіслати відгук. Спробуй ще раз.",
+
     footerText: "Ремонт смартфонів · Дормаген"
   },
 
@@ -247,6 +287,7 @@ const translations = {
 
     navServices: "Services",
     navAbout: "About us",
+    navReviews: "Reviews",
     navContact: "Contact",
     navCta: "Request a repair",
 
@@ -350,6 +391,25 @@ const translations = {
     whatsappLabel: "WhatsApp",
     telegramLabel: "Telegram",
     callLabel: "☎ Call us",
+
+    reviewsEyebrow: "CUSTOMER REVIEWS",
+    reviewsTitle: "Real experiences. <em>Honest feedback.</em>",
+    reviewsIntro: "Share your experience with MobileLab.",
+    reviewsLoading: "Loading reviews...",
+    reviewsEmpty: "No published reviews yet.",
+    reviewsError: "Reviews could not be loaded.",
+    reviewFormTitle: "Leave a review",
+    reviewFormIntro: "Your review will be checked before publication.",
+    reviewNameLabel: "Your name",
+    reviewNamePlaceholder: "Your name",
+    reviewRatingLabel: "Your rating",
+    reviewTextLabel: "Your comment",
+    reviewTextPlaceholder: "Tell us about your experience with MobileLab...",
+    reviewSubmit: "Send review",
+    reviewSending: "Sending review...",
+    reviewSuccess: "Thank you! Your review has been sent for approval.",
+    reviewError: "Your review could not be sent. Please try again.",
+
     footerText: "Smartphone Repair · Dormagen"
   }
 };
@@ -691,3 +751,143 @@ if (statusForm) {
     }
   });
 }
+
+
+// ======================================
+// CUSTOMER REVIEWS
+// ======================================
+
+const reviewForm = document.getElementById("reviewForm");
+const publicReviews = document.getElementById("publicReviews");
+
+async function loadPublicReviews() {
+  if (!publicReviews) return;
+
+  publicReviews.textContent = currentTranslations().reviewsLoading;
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("reviews")
+      .select("customer_name, rating, review_text, created_at")
+      .eq("status", "approved")
+      .order("created_at", { ascending: false })
+      .limit(30);
+
+    if (error) throw error;
+
+    publicReviews.replaceChildren();
+
+    if (!data || data.length === 0) {
+      publicReviews.textContent = currentTranslations().reviewsEmpty;
+      return;
+    }
+
+    data.forEach((review) => {
+      const card = document.createElement("article");
+      card.className = "review-card";
+
+      const rating = Math.max(1, Math.min(5, Number(review.rating) || 1));
+
+      const stars = document.createElement("div");
+      stars.className = "review-stars";
+      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+      stars.setAttribute("aria-label", `${rating}/5`);
+
+      const name = document.createElement("h3");
+      name.textContent = review.customer_name;
+
+      const reviewText = document.createElement("p");
+      reviewText.textContent = review.review_text;
+
+      card.append(stars, name, reviewText);
+      publicReviews.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Public reviews loading error:", error);
+    publicReviews.textContent = currentTranslations().reviewsError;
+  }
+}
+
+
+if (reviewForm) {
+  reviewForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(reviewForm);
+
+    const customerName = String(
+      formData.get("customer_name") || ""
+    ).trim();
+
+    const reviewText = String(
+      formData.get("review_text") || ""
+    ).trim();
+
+    const rating = Number(formData.get("rating"));
+
+    const status = document.getElementById("reviewFormStatus");
+    const submitButton = reviewForm.querySelector('button[type="submit"]');
+
+    if (
+      !customerName ||
+      customerName.length > 80 ||
+      !reviewText ||
+      reviewText.length > 1500 ||
+      !Number.isInteger(rating) ||
+      rating < 1 ||
+      rating > 5
+    ) {
+      if (status) {
+        status.textContent = currentTranslations().reviewError;
+      }
+      return;
+    }
+
+    if (submitButton) {
+      submitButton.disabled = true;
+    }
+
+    if (status) {
+      status.textContent = currentTranslations().reviewSending;
+    }
+
+    try {
+      const { error } = await supabaseClient
+        .from("reviews")
+        .insert([{
+          customer_name: customerName,
+          rating: rating,
+          review_text: reviewText,
+          status: "pending"
+        }]);
+
+      if (error) throw error;
+
+      reviewForm.reset();
+
+      if (status) {
+        status.textContent = currentTranslations().reviewSuccess;
+      }
+
+    } catch (error) {
+      console.error("Review submission error:", error);
+
+      if (status) {
+        status.textContent = currentTranslations().reviewError;
+      }
+
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+      }
+    }
+  });
+}
+
+
+// ======================================
+// INITIALIZE REVIEWS
+// ======================================
+
+loadPublicReviews();
