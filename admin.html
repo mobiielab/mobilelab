@@ -2,334 +2,119 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MobileLab Admin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MobileLab Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 24px;
-      background: #101318;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    input, select, button {
-      padding: 12px;
-      margin: 6px 0;
-      border-radius: 7px;
-      border: 1px solid #555;
-      font: inherit;
-    }
-
-    input, select {
-      background: #202630;
-      color: white;
-    }
-
-    button {
-      background: #8de5ff;
-      color: #101318;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: wait;
-    }
-
-    button.secondary {
-      background: #303b49;
-      color: white;
-      border-color: #536171;
-    }
-
-    .panel, .order {
-      background: #1b222c;
-      padding: 20px;
-      margin: 15px 0;
-      border-radius: 12px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .muted {
-      color: #aab4c0;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    .notification-controls {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .bell-button {
-      position: relative;
-      background: #263443;
-      color: white;
-      border: 1px solid #536171;
-      font-size: 19px;
-      min-width: 54px;
-    }
-
-    .bell-count {
-      position: absolute;
-      top: -9px;
-      right: -9px;
-      background: #ff5353;
-      color: white;
-      border-radius: 20px;
-      min-width: 21px;
-      height: 21px;
-      padding: 2px 5px;
-      font-size: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .sound-button {
-      background: #303b49;
-      color: white;
-      border: 1px solid #536171;
-    }
-
-    .connection {
-      font-size: 13px;
-      margin: 8px 0;
-    }
-
-    .connection.online {
-      color: #70e6a1;
-    }
-
-    .connection.offline {
-      color: #ff8888;
-    }
-
-    #orderSearch {
-      width: 100%;
-      padding: 16px;
-      margin: 15px 0;
-    }
-
-    #orders {
-      display: grid;
-      gap: 12px;
-    }
-
-    .order {
-      border: 1px solid #35404d;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .order h3 {
-      color: #8de5ff;
-    }
-
-    .order input, .order select {
-      width: 100%;
-      display: block;
-      margin: 8px 0 15px;
-    }
-
-    .order label {
-      display: block;
-      color: #c3ceda;
-      margin-top: 12px;
-    }
-
-    .order.new-order {
-      border: 2px solid #36d99a;
-      background: #1c302c;
-    }
-
-    .new-label {
-      display: inline-block;
-      background: #36d99a;
-      color: #10251c;
-      font-size: 12px;
-      font-weight: bold;
-      padding: 5px 9px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-    }
-
-    .order-date {
-      color: #aab4c0;
-      font-size: 13px;
-    }
-
-    .delete-button {
-      background: #7a2d35;
-      color: white;
-      border: 1px solid #b94a55;
-    }
-
-    .delete-button:hover {
-      background: #963943;
-    }
-
-    #toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      max-width: 360px;
-      background: #203d34;
-      border: 1px solid #36d99a;
-      color: white;
-      padding: 16px 20px;
-      border-radius: 12px;
-      box-shadow: 0 8px 30px #0008;
-      z-index: 1000;
-      display: none;
-    }
-
-    #toast strong {
-      display: block;
-      margin-bottom: 6px;
-      color: #70e6a1;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 30px;
-      color: #aab4c0;
-      background: #1b222c;
-      border-radius: 12px;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 14px;
-      }
-
-      .panel, .order {
-        padding: 15px;
-      }
-
-      .topbar {
-        align-items: stretch;
-      }
-
-      .notification-controls {
-        width: 100%;
-      }
-
-      .notification-controls button {
-        flex: 1;
-      }
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#101318;color:white;font-family:Arial,sans-serif}
+.container{max-width:1100px;margin:auto}
+input,select,button{padding:12px;margin:6px 0;border-radius:7px;border:1px solid #555;font:inherit}
+input,select{background:#202630;color:white}
+button{background:#8de5ff;color:#101318;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.5;cursor:wait}
+button.secondary{background:#303b49;color:white;border-color:#536171}
+.hidden{display:none!important}
+.muted{color:#aab4c0}
+.panel,.order,.review-admin{background:#1b222c;padding:20px;margin:15px 0;border-radius:12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0}
+.notification-controls,.review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.bell-button{position:relative;background:#263443;color:white;border:1px solid #536171;font-size:19px;min-width:54px}
+.bell-count{position:absolute;top:-9px;right:-9px;background:#ff5353;color:white;border-radius:20px;min-width:21px;height:21px;padding:2px 5px;font-size:12px;display:flex;justify-content:center;align-items:center}
+.sound-button{background:#303b49;color:white;border:1px solid #536171}
+.connection{font-size:13px;margin:8px 0}
+.connection.online{color:#70e6a1}
+.connection.offline{color:#ff8888}
+#orderSearch{width:100%;padding:16px;margin:15px 0}
+#orders{display:grid;gap:12px}
+.order{border:1px solid #35404d;transition:border-color .2s,background .2s}
+.order h3{color:#8de5ff}
+.order input,.order select{width:100%;display:block;margin:8px 0 15px}
+.order label{display:block;color:#c3ceda;margin-top:12px}
+.order.new-order{border:2px solid #36d99a;background:#1c302c}
+.new-label{display:inline-block;background:#36d99a;color:#10251c;font-size:12px;font-weight:bold;padding:5px 9px;border-radius:20px;margin-bottom:8px}
+.order-date,.review-status{color:#aab4c0;font-size:13px}
+.delete-button{background:#7a2d35;color:white;border:1px solid #b94a55}
+.delete-button:hover{background:#963943}
+#toast{position:fixed;right:20px;bottom:20px;max-width:360px;background:#203d34;border:1px solid #36d99a;color:white;padding:16px 20px;border-radius:12px;box-shadow:0 8px 30px #0008;z-index:1000;display:none}
+#toast strong{display:block;margin-bottom:6px;color:#70e6a1}
+.empty-state{text-align:center;padding:30px;color:#aab4c0;background:#1b222c;border-radius:12px}
+.review-admin{border:1px solid #35404d;margin-top:30px}
+.review-admin-card{border:1px solid #465366;border-radius:10px;padding:16px;margin:12px 0;background:#151c25}
+.review-admin-card .stars{color:#f5c451;font-size:20px;letter-spacing:2px}
+.review-admin-card p{white-space:pre-wrap;overflow-wrap:anywhere}
+.approve-button{background:#237a53;color:white}
+.reject-button{background:#805b25;color:white}
+@media(max-width:600px){
+ body{padding:14px}
+ .panel,.order,.review-admin{padding:15px}
+ .topbar{align-items:stretch}
+ .notification-controls{width:100%}
+ .notification-controls button{flex:1}
+}
+</style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <h1>MobileLab Admin</h1>
-  <p class="muted">Панель керування ремонтами</p>
+<h1>MobileLab Admin</h1>
+<p class="muted">Панель керування ремонтами та відгуками</p>
 
-  <!-- LOGIN -->
-  <section id="login" class="panel">
-    <h2>Вхід адміністратора</h2>
+<section id="login" class="panel">
+  <h2>Вхід адміністратора</h2>
+  <input id="email" type="email" placeholder="Email" autocomplete="username">
+  <br>
+  <input id="password" type="password" placeholder="Пароль" autocomplete="current-password">
+  <br>
+  <button id="loginButton">Увійти</button>
+  <p id="loginMessage"></p>
+</section>
 
-    <input
-      id="email"
-      type="email"
-      placeholder="Email"
-      autocomplete="username"
-    >
+<section id="dashboard" class="hidden">
 
-    <br>
-
-    <input
-      id="password"
-      type="password"
-      placeholder="Пароль"
-      autocomplete="current-password"
-    >
-
-    <br>
-
-    <button id="loginButton">Увійти</button>
-
-    <p id="loginMessage"></p>
-  </section>
-
-  <!-- ADMIN PANEL -->
-  <section id="dashboard" class="hidden">
-
-    <div class="topbar">
-      <div>
-        <h2>Замовлення</h2>
-        <p id="connectionStatus" class="connection offline">
-          ● Підключення...
-        </p>
-      </div>
-
-      <div class="notification-controls">
-
-        <button id="bellButton"
-          class="bell-button"
-          title="Нові замовлення">
-          🔔
-          <span id="bellCount"
-            class="bell-count hidden">0</span>
-        </button>
-
-        <button id="soundButton" class="sound-button">
-          🔕 Звук вимкнено
-        </button>
-
-        <button id="readButton" class="secondary">
-          Позначити прочитаними
-        </button>
-
-        <button id="logoutButton" class="secondary">
-          Вийти
-        </button>
-
-      </div>
+  <div class="topbar">
+    <div>
+      <h2>Замовлення</h2>
+      <p id="connectionStatus" class="connection offline">● Підключення...</p>
     </div>
 
-    <p id="message" class="muted"></p>
+    <div class="notification-controls">
+      <button id="bellButton" class="bell-button" title="Нові замовлення">
+        🔔 <span id="bellCount" class="bell-count hidden">0</span>
+      </button>
+      <button id="soundButton" class="sound-button">🔕 Звук вимкнено</button>
+      <button id="readButton" class="secondary">Позначити прочитаними</button>
+      <button id="logoutButton" class="secondary">Вийти</button>
+    </div>
+  </div>
 
-    <input
-      id="orderSearch"
-      type="search"
-      placeholder="Пошук за номером, ім'ям або телефоном..."
-    >
+  <p id="message" class="muted"></p>
 
-    <div id="orders"></div>
+  <input id="orderSearch" type="search"
+    placeholder="Пошук за номером, ім'ям або телефоном...">
 
+  <div id="orders"></div>
+
+  <!-- REVIEW MODERATION -->
+  <section class="review-admin">
+    <div class="topbar">
+      <div>
+        <h2>⭐ Відгуки клієнтів</h2>
+        <p class="muted">Перевіряй відгуки перед публікацією на сайті.</p>
+      </div>
+      <button id="refreshReviewsButton" class="secondary" type="button">
+        Оновити відгуки
+      </button>
+    </div>
+
+    <p id="reviewsMessage" class="muted"></p>
+    <div id="adminReviews"></div>
   </section>
 
+</section>
 </div>
 
 <div id="toast" role="status" aria-live="polite">
@@ -355,29 +140,25 @@ const db = window.supabase.createClient(
 
 const loginPanel = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
-
 const loginMessage = document.getElementById("loginMessage");
 const message = document.getElementById("message");
-
 const ordersBox = document.getElementById("orders");
 const searchInput = document.getElementById("orderSearch");
-
 const bellButton = document.getElementById("bellButton");
 const bellCount = document.getElementById("bellCount");
-
 const soundButton = document.getElementById("soundButton");
 const readButton = document.getElementById("readButton");
-
 const toast = document.getElementById("toast");
 const toastText = document.getElementById("toastText");
-
-const connectionStatus =
-  document.getElementById("connectionStatus");
-
+const connectionStatus = document.getElementById("connectionStatus");
 const loginButton = document.getElementById("loginButton");
 
+const adminReviewsBox = document.getElementById("adminReviews");
+const reviewsMessage = document.getElementById("reviewsMessage");
+const refreshReviewsButton = document.getElementById("refreshReviewsButton");
+
 // ======================================
-// STATUSES
+// REPAIR STATUSES
 // ======================================
 
 const statuses = [
@@ -418,20 +199,17 @@ try {
 }
 
 // ======================================
-// LOGIN AND LOGOUT
+// LOGIN
 // ======================================
 
 loginButton.addEventListener("click", login);
 
+document.getElementById("password").addEventListener("keydown", event => {
+  if (event.key === "Enter") login();
+});
+
 document.getElementById("logoutButton")
   .addEventListener("click", logout);
-
-document.getElementById("password")
-  .addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      login();
-    }
-  });
 
 async function login() {
   loginButton.disabled = true;
@@ -448,9 +226,7 @@ async function login() {
     await showDashboard();
 
   } catch (error) {
-    loginMessage.textContent =
-      "Помилка входу: " + error.message;
-
+    loginMessage.textContent = "Помилка входу: " + error.message;
   } finally {
     loginButton.disabled = false;
   }
@@ -458,23 +234,19 @@ async function login() {
 
 async function logout() {
   stopRealtime();
-
   await db.auth.signOut();
 
   allOrders = [];
   unreadOrders.clear();
-
   saveUnread();
-
   ordersBox.replaceChildren();
+  adminReviewsBox.replaceChildren();
 
   dashboard.classList.add("hidden");
   loginPanel.classList.remove("hidden");
-
   updateBell();
 
-  loginMessage.textContent =
-    "Ви вийшли з облікового запису.";
+  loginMessage.textContent = "Ви вийшли з облікового запису.";
 }
 
 // ======================================
@@ -489,6 +261,7 @@ async function showDashboard() {
   updateBell();
 
   await loadOrders();
+  await loadAdminReviews();
 
   startRealtime();
 }
@@ -516,28 +289,22 @@ async function loadOrders() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    message.textContent =
-      "Помилка завантаження: " + error.message;
+    message.textContent = "Помилка завантаження: " + error.message;
     return;
   }
 
   allOrders = data || [];
 
-  // Прибираємо з лічильника заявки,
-  // яких більше немає в базі.
   const existingNumbers = new Set(
     allOrders.map(order => order.order_number)
   );
 
   unreadOrders = new Set(
-    [...unreadOrders].filter(number =>
-      existingNumbers.has(number)
-    )
+    [...unreadOrders].filter(number => existingNumbers.has(number))
   );
 
   saveUnread();
   updateBell();
-
   renderOrders();
 }
 
@@ -551,7 +318,6 @@ function renderOrders() {
   if (allOrders.length === 0) {
     ordersBox.innerHTML =
       '<div class="empty-state">Замовлень поки немає.</div>';
-
     message.textContent = "";
     return;
   }
@@ -573,20 +339,17 @@ function renderOrders() {
     title.textContent = order.order_number;
 
     const customer = document.createElement("p");
-    customer.textContent =
-      "Клієнт: " + order.customer_name;
+    customer.textContent = "Клієнт: " + order.customer_name;
 
     const phone = document.createElement("p");
-    phone.textContent =
-      "Телефон: " + (order.customer_phone || "Не вказано");
+    phone.textContent = "Телефон: " + (order.customer_phone || "Не вказано");
 
     const device = document.createElement("p");
     device.textContent =
       "Пристрій: " + order.device_brand + " " + order.device_model;
 
     const issue = document.createElement("p");
-    issue.textContent =
-      "Проблема: " + order.issue;
+    issue.textContent = "Проблема: " + order.issue;
 
     const date = document.createElement("p");
     date.className = "order-date";
@@ -617,39 +380,21 @@ function renderOrders() {
 
     const save = document.createElement("button");
     save.textContent = "Зберегти зміни";
-
     save.addEventListener("click", () => {
-      saveOrder(
-        order.order_number,
-        status.value,
-        note.value,
-        save
-      );
+      saveOrder(order.order_number, status.value, note.value, save);
     });
 
-    // КНОПКА ВИДАЛЕННЯ
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "delete-button";
     deleteButton.textContent = "🗑 Видалити замовлення";
-
     deleteButton.addEventListener("click", () => {
       deleteOrder(order.order_number, deleteButton);
     });
 
     card.append(
-      title,
-      customer,
-      phone,
-      device,
-      issue,
-      date,
-      statusLabel,
-      status,
-      noteLabel,
-      note,
-      save,
-      deleteButton
+      title, customer, phone, device, issue, date,
+      statusLabel, status, noteLabel, note, save, deleteButton
     );
 
     ordersBox.appendChild(card);
@@ -666,17 +411,12 @@ searchInput.addEventListener("input", filterOrders);
 
 function filterOrders() {
   const query = searchInput.value.trim().toLowerCase();
-
   const cards = document.querySelectorAll("#orders .order");
-
   let visibleCount = 0;
 
   cards.forEach(card => {
-    const matches =
-      card.textContent.toLowerCase().includes(query);
-
+    const matches = card.textContent.toLowerCase().includes(query);
     card.style.display = matches ? "" : "none";
-
     if (matches) visibleCount++;
   });
 
@@ -684,26 +424,22 @@ function filterOrders() {
     message.textContent = "Замовлень не знайдено.";
   } else {
     message.textContent =
-      "Показано замовлень: " + visibleCount +
-      " із " + allOrders.length;
+      "Показано замовлень: " + visibleCount + " із " + allOrders.length;
   }
 }
 
 // ======================================
-// REALTIME SUBSCRIPTION
+// REALTIME
 // ======================================
 
 function startRealtime() {
   stopRealtime();
 
-  connectionStatus.textContent =
-    "● Підключення до сповіщень...";
-
+  connectionStatus.textContent = "● Підключення до сповіщень...";
   connectionStatus.className = "connection";
 
   realtimeChannel = db
     .channel("mobilelab-repair-orders")
-
     .on(
       "postgres_changes",
       {
@@ -711,19 +447,12 @@ function startRealtime() {
         schema: "public",
         table: "repair_orders"
       },
-      payload => {
-        handleNewOrder(payload.new);
-      }
+      payload => handleNewOrder(payload.new)
     )
-
     .subscribe((status, error) => {
       if (status === "SUBSCRIBED") {
-        connectionStatus.textContent =
-          "● Сповіщення активні";
-
-        connectionStatus.className =
-          "connection online";
-
+        connectionStatus.textContent = "● Сповіщення активні";
+        connectionStatus.className = "connection online";
       } else if (
         status === "CHANNEL_ERROR" ||
         status === "TIMED_OUT" ||
@@ -731,13 +460,9 @@ function startRealtime() {
       ) {
         connectionStatus.textContent =
           "● Немає з'єднання зі сповіщеннями";
+        connectionStatus.className = "connection offline";
 
-        connectionStatus.className =
-          "connection offline";
-
-        if (error) {
-          console.error("Realtime error:", error);
-        }
+        if (error) console.error("Realtime error:", error);
       }
     });
 }
@@ -748,31 +473,20 @@ function stopRealtime() {
     realtimeChannel = null;
   }
 
-  connectionStatus.textContent =
-    "● Сповіщення неактивні";
-
-  connectionStatus.className =
-    "connection offline";
+  connectionStatus.textContent = "● Сповіщення неактивні";
+  connectionStatus.className = "connection offline";
 }
-
-// ======================================
-// HANDLE NEW ORDER
-// ======================================
 
 async function handleNewOrder(order) {
   if (!order || !order.order_number) return;
 
-  if (allOrders.some(item =>
-    item.order_number === order.order_number
-  )) {
+  if (allOrders.some(item => item.order_number === order.order_number)) {
     return;
   }
 
   unreadOrders.add(order.order_number);
-
   saveUnread();
   updateBell();
-
   showToast(order);
   playNotificationSound();
 
@@ -804,12 +518,9 @@ function saveUnread() {
 
 function updateBell() {
   const count = unreadOrders.size;
-
   bellCount.textContent = count > 99 ? "99+" : count;
   bellCount.classList.toggle("hidden", count === 0);
-
-  bellButton.title =
-    "Непрочитані заявки: " + count;
+  bellButton.title = "Непрочитані заявки: " + count;
 }
 
 bellButton.addEventListener("click", () => {
@@ -821,17 +532,12 @@ bellButton.addEventListener("click", () => {
   }
 
   const cards = document.querySelectorAll("#orders .order");
-
   const target = [...cards].find(card =>
     card.querySelector("h3")?.textContent === firstUnread
   );
 
   if (target) {
-    target.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
     target.style.outline = "2px solid #8de5ff";
 
     setTimeout(() => {
@@ -847,7 +553,6 @@ readButton.addEventListener("click", () => {
   }
 
   unreadOrders.clear();
-
   saveUnread();
   updateBell();
   renderOrders();
@@ -856,7 +561,7 @@ readButton.addEventListener("click", () => {
 });
 
 // ======================================
-// SOUND SETTINGS
+// SOUND
 // ======================================
 
 function updateSoundButton() {
@@ -876,19 +581,12 @@ soundButton.addEventListener("click", async () => {
   if (soundEnabled) {
     try {
       await playTone(true);
-      soundButton.textContent = "🔔 Звук увімкнено";
+      updateSoundButton();
     } catch (error) {
       soundEnabled = false;
-
-      localStorage.setItem(
-        "mobilelab-admin-sound",
-        "false"
-      );
-
+      localStorage.setItem("mobilelab-admin-sound", "false");
       updateSoundButton();
-
       alert("Браузер не дозволив увімкнути звук. Спробуй ще раз.");
-      return;
     }
   } else {
     updateSoundButton();
@@ -903,9 +601,7 @@ async function playTone(testOnly = false) {
 
   if (!AudioContextClass) return;
 
-  if (!audioContext) {
-    audioContext = new AudioContextClass();
-  }
+  if (!audioContext) audioContext = new AudioContextClass();
 
   if (audioContext.state === "suspended") {
     await audioContext.resume();
@@ -917,19 +613,12 @@ async function playTone(testOnly = false) {
   oscillator.type = "sine";
   oscillator.frequency.value = 880;
 
-  gain.gain.setValueAtTime(
-    0.0001,
-    audioContext.currentTime
-  );
-
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
   gain.gain.exponentialRampToValueAtTime(
-    0.16,
-    audioContext.currentTime + 0.03
+    0.16, audioContext.currentTime + 0.03
   );
-
   gain.gain.exponentialRampToValueAtTime(
-    0.0001,
-    audioContext.currentTime + 0.35
+    0.0001, audioContext.currentTime + 0.35
   );
 
   oscillator.connect(gain);
@@ -956,7 +645,6 @@ function showToast(order) {
     order.order_number + " — " + order.customer_name;
 
   toast.style.display = "block";
-
   clearTimeout(toastTimer);
 
   toastTimer = setTimeout(() => {
@@ -965,7 +653,7 @@ function showToast(order) {
 }
 
 // ======================================
-// SAVE ORDER
+// UPDATE ORDER
 // ======================================
 
 async function saveOrder(orderNumber, status, note, button) {
@@ -985,26 +673,23 @@ async function saveOrder(orderNumber, status, note, button) {
     if (error) throw error;
 
     alert("Замовлення " + orderNumber + " оновлено!");
-
     await loadOrders();
 
   } catch (error) {
     alert("Не вдалося зберегти: " + error.message);
-
     button.disabled = false;
     button.textContent = "Зберегти зміни";
   }
 }
 
 // ======================================
-// DELETE ORDER — ADMIN ONLY
+// DELETE ORDER
 // ======================================
 
 async function deleteOrder(orderNumber, button) {
   const confirmed = confirm(
     "Ви впевнені, що хочете видалити замовлення " +
-    orderNumber +
-    "?\n\nЦю дію неможливо скасувати."
+    orderNumber + "?\n\nЦю дію неможливо скасувати."
   );
 
   if (!confirmed) return;
@@ -1021,7 +706,6 @@ async function deleteOrder(orderNumber, button) {
 
     if (error) throw error;
 
-    // Перевіряємо, чи справді видалився запис.
     if (!data || data.length === 0) {
       throw new Error(
         "Запис не видалено. Перевір права адміністратора та політику RLS."
@@ -1029,7 +713,6 @@ async function deleteOrder(orderNumber, button) {
     }
 
     unreadOrders.delete(orderNumber);
-
     saveUnread();
     updateBell();
 
@@ -1050,7 +733,172 @@ async function deleteOrder(orderNumber, button) {
 }
 
 // ======================================
-// CHECK SESSION
+// REVIEW MODERATION
+// ======================================
+
+if (refreshReviewsButton) {
+  refreshReviewsButton.addEventListener("click", loadAdminReviews);
+}
+
+async function loadAdminReviews() {
+  reviewsMessage.textContent = "Завантаження відгуків...";
+  adminReviewsBox.replaceChildren();
+
+  try {
+    const { data, error } = await db
+      .from("reviews")
+      .select("id, customer_name, rating, review_text, status, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      reviewsMessage.textContent = "Відгуків поки немає.";
+      return;
+    }
+
+    reviewsMessage.textContent = "Усього відгуків: " + data.length;
+
+    data.forEach(review => {
+      const card = document.createElement("article");
+      card.className = "review-admin-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = review.customer_name;
+
+      const rating = Math.max(1, Math.min(5, Number(review.rating) || 1));
+
+      const stars = document.createElement("div");
+      stars.className = "stars";
+      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+
+      const body = document.createElement("p");
+      body.textContent = review.review_text;
+
+      const status = document.createElement("p");
+      status.className = "review-status";
+
+      const statusLabels = {
+        pending: "На модерації",
+        approved: "Опубліковано",
+        rejected: "Відхилено"
+      };
+
+      status.textContent =
+        "Статус: " + (statusLabels[review.status] || review.status);
+
+      const date = document.createElement("p");
+      date.className = "review-status";
+      date.textContent =
+        "Дата: " + new Date(review.created_at).toLocaleString("uk-UA");
+
+      const actions = document.createElement("div");
+      actions.className = "review-actions";
+
+      if (review.status !== "approved") {
+        const approve = document.createElement("button");
+        approve.className = "approve-button";
+        approve.textContent = "✓ Схвалити й опублікувати";
+
+        approve.addEventListener("click", () => {
+          setReviewStatus(review.id, "approved", approve);
+        });
+
+        actions.appendChild(approve);
+      }
+
+      if (review.status !== "rejected") {
+        const reject = document.createElement("button");
+        reject.className = "reject-button";
+        reject.textContent = "Відхилити";
+
+        reject.addEventListener("click", () => {
+          setReviewStatus(review.id, "rejected", reject);
+        });
+
+        actions.appendChild(reject);
+      }
+
+      const remove = document.createElement("button");
+      remove.className = "delete-button";
+      remove.textContent = "🗑 Видалити";
+
+      remove.addEventListener("click", () => {
+        deleteReview(review.id, remove);
+      });
+
+      actions.appendChild(remove);
+      card.append(heading, stars, body, status, date, actions);
+      adminReviewsBox.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Review moderation load error:", error);
+    reviewsMessage.textContent =
+      "Помилка завантаження відгуків: " + error.message;
+  }
+}
+
+// ======================================
+// APPROVE / REJECT REVIEW
+// ======================================
+
+async function setReviewStatus(id, newStatus, button) {
+  button.disabled = true;
+
+  try {
+    const { data, error } = await db
+      .from("reviews")
+      .update({ status: newStatus })
+      .eq("id", id)
+      .select("id");
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      throw new Error("Статус не змінено. Перевір політику RLS.");
+    }
+
+    await loadAdminReviews();
+
+  } catch (error) {
+    alert("Не вдалося змінити статус: " + error.message);
+    button.disabled = false;
+  }
+}
+
+// ======================================
+// DELETE REVIEW
+// ======================================
+
+async function deleteReview(id, button) {
+  if (!confirm("Видалити цей відгук назавжди?")) return;
+
+  button.disabled = true;
+
+  try {
+    const { data, error } = await db
+      .from("reviews")
+      .delete()
+      .eq("id", id)
+      .select("id");
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      throw new Error("Відгук не видалено. Перевір права RLS.");
+    }
+
+    await loadAdminReviews();
+
+  } catch (error) {
+    alert("Не вдалося видалити відгук: " + error.message);
+    button.disabled = false;
+  }
+}
+
+// ======================================
+// SESSION
 // ======================================
 
 async function checkSession() {
@@ -1066,16 +914,13 @@ async function checkSession() {
   }
 }
 
-// ======================================
-// AUTH STATE
-// ======================================
-
 db.auth.onAuthStateChange((event, session) => {
   if (event === "SIGNED_OUT") {
     stopRealtime();
 
     allOrders = [];
     ordersBox.replaceChildren();
+    adminReviewsBox.replaceChildren();
 
     dashboard.classList.add("hidden");
     loginPanel.classList.remove("hidden");
@@ -1088,13 +933,12 @@ db.auth.onAuthStateChange((event, session) => {
 
 updateSoundButton();
 updateBell();
-
 checkSession();
 
 </script>
-
 </body>
 </html>
+
 
 
 
