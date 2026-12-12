@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -11,9 +12,89 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .reviews-section {
+      padding-top: 90px;
+      padding-bottom: 90px;
+    }
+
+    .public-reviews {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    .review-card {
+      background: #111827;
+      border: 1px solid rgba(141,229,255,.18);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .review-stars {
+      color: #f5c451;
+      letter-spacing: 3px;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .review-card h3 {
+      margin: 0 0 8px;
+    }
+
+    .review-card p {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .review-form-panel {
+      max-width: 680px;
+      margin: 34px auto 0;
+      padding: 26px;
+      border: 1px solid rgba(141,229,255,.2);
+      border-radius: 18px;
+      background: rgba(17,24,39,.72);
+    }
+
+    .review-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .review-form label {
+      display: grid;
+      gap: 7px;
+    }
+
+    .review-form input,
+    .review-form select,
+    .review-form textarea {
+      width: 100%;
+      padding: 13px;
+      border-radius: 9px;
+      border: 1px solid #465366;
+      background: #101827;
+      color: #fff;
+      font: inherit;
+    }
+
+    .reviews-loading {
+      color: #aab4c0;
+    }
+
+    @media(max-width:600px) {
+      .review-form-panel {
+        padding: 18px;
+      }
+    }
+  </style>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <div class="top-line"></div>
 
@@ -32,6 +113,7 @@
     <nav class="desktop-nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
       <a href="#services" data-i18n="navServices">Leistungen</a>
       <a href="#about" data-i18n="navAbout">Über uns</a>
+      <a href="#reviews" data-i18n="navReviews">Bewertungen</a>
       <a href="#contact" data-i18n="navContact">Kontakt</a>
     </nav>
 
@@ -219,10 +301,59 @@
       </div>
     </section>
 
+    <section class="reviews-section section-wrap" id="reviews">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span>05 /</span> <span data-i18n="reviewsEyebrow">KUNDENSTIMMEN</span></div>
+          <h2 data-i18n="reviewsTitle">Echte Erfahrungen. <em>Ehrliche Stimmen.</em></h2>
+        </div>
+        <p data-i18n="reviewsIntro">Teile deine Erfahrung mit MobileLab.</p>
+      </div>
+
+      <div id="publicReviews" class="public-reviews" aria-live="polite">
+        <p class="reviews-loading" data-i18n="reviewsLoading">Bewertungen werden geladen...</p>
+      </div>
+
+      <div class="review-form-panel">
+        <h3 data-i18n="reviewFormTitle">Bewertung abgeben</h3>
+        <p data-i18n="reviewFormIntro">Deine Bewertung wird vor der Veröffentlichung geprüft.</p>
+
+        <form id="reviewForm" class="review-form">
+          <label>
+            <span data-i18n="reviewNameLabel">Dein Name</span>
+            <input name="customer_name" type="text" maxlength="80" required data-i18n-placeholder="reviewNamePlaceholder" placeholder="Dein Name">
+          </label>
+
+          <label>
+            <span data-i18n="reviewRatingLabel">Deine Bewertung</span>
+            <select name="rating" required>
+              <option value="5">★★★★★ — 5</option>
+              <option value="4">★★★★☆ — 4</option>
+              <option value="3">★★★☆☆ — 3</option>
+              <option value="2">★★☆☆☆ — 2</option>
+              <option value="1">★☆☆☆☆ — 1</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-i18n="reviewTextLabel">Dein Kommentar</span>
+            <textarea name="review_text" rows="4" maxlength="1500" required data-i18n-placeholder="reviewTextPlaceholder" placeholder="Wie war deine Erfahrung mit MobileLab?"></textarea>
+          </label>
+
+          <button class="button button-primary" type="submit">
+            <span data-i18n="reviewSubmit">Bewertung senden</span>
+            <span>↗</span>
+          </button>
+
+          <p id="reviewFormStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <section class="repair-status section-wrap" id="repair-status">
       <div class="status-content">
         <div class="eyebrow">
-          <span>05 /</span>
+          <span>06 /</span>
           <span data-i18n="trackingEyebrow">REPARATURSTATUS</span>
         </div>
 
@@ -247,7 +378,7 @@
     <section class="contact section-wrap" id="contact">
       <div class="contact-panel">
         <div class="contact-copy">
-          <div class="eyebrow"><span>06 /</span> <span data-i18n="contactEyebrow">DER NÄCHSTE SCHRITT</span></div>
+          <div class="eyebrow"><span>07 /</span> <span data-i18n="contactEyebrow">DER NÄCHSTE SCHRITT</span></div>
           <h2 data-i18n="contactTitle">Erzähl uns,<br><em>was passiert ist.</em></h2>
           <p data-i18n="contactText">Schick uns dein Gerätemodell und eine kurze Beschreibung des Problems. Wir melden uns, um die nächsten Schritte zu besprechen.</p>
           <div class="location-line"><span>⌖</span><span data-i18n="locationText">Dormagen, Deutschland</span></div>
@@ -336,3 +467,4 @@
   </footer>
 </body>
 </html>
+
